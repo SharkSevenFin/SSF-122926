@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>孙昱琦的作品集</title>
+  <meta name="description" content="以永乐宫壁画为内容的虚拟展厅交互项目。基于 Unreal Engine 实现展厅漫游、动态壁画展示与环境光照适配，通过观众位置变化触发壁画的修复及动态呈现。">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" type="image/png" href="assets/fish.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
+</head>
+<body class="palace">
+<a class="skip" href="#main">跳到正文</a>
+<header id="top">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><img src="assets/fish.png" alt="" width="42" height="42">孙昱琦</a>
+    <button class="mobile" aria-controls="primary" aria-label="展开导航" aria-expanded="false"><i></i><i></i></button>
+    <nav id="primary" aria-label="网站导航"><a href="index.html">首页</a><a href="beat.html">顶飞交响曲</a><a href="undefined.html">Undefined</a><a href="hongshan.html">红山文化</a><a href="palace.html" aria-current="page">永乐宫</a></nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap intro">
+ <div><h1>永乐宫</h1></div>
+ <p>以永乐宫壁画为内容的虚拟展厅交互项目。基于 Unreal Engine 实现展厅漫游、动态壁画展示与环境光照适配，通过观众位置变化触发壁画的修复及动态呈现。</p></div>
+ <div class="wrap feature"><figure class="film"><video controls playsinline muted  preload="none" width="1280" height="800" aria-label="展厅漫游实录。靠近壁画后，原本暗淡的人物逐渐显色并开始活动。" poster="assets/awaken.jpg" src="assets/awaken.mp4"></video><figcaption>展厅漫游实录。靠近壁画后，原本暗淡的人物逐渐显色并开始活动。</figcaption></figure></div>
+ <nav aria-label="本页目录" class="tabs"><div><a href="#fade">交互蓝图</a><a href="#texture">人物动态</a><a href="#exposure">光照</a><a href="#mesh">模型</a></div></nav>
+ <article class="wrap"><section class="chapter" id="fade">
+<h2>基于触发区域的动态壁画交互</h2>
+
+<p>观众进入壁画前的指定触发区域后，UE 蓝图打开对应媒体源，并通过时间轴驱动材质参数，使壁画由未修复的静态贴图逐渐过渡至彩色动态画面。离开触发区域后，时间轴反向播放，画面恢复初始状态。</p><figure class="scheme">
+<svg viewBox="0 0 640 260" role="img" aria-label="进入时打开媒体并正向播放时间轴，离开时反向播放时间轴并关闭媒体。两条路径都更新材质标量。">
+<g fill="none" stroke="currentColor" stroke-width="1.6">
+<path d="M75 41h129m-9-6 9 6-9 6m147-6h127m-9-6 9 6-9 6M75 219h129m-9-6 9 6-9 6m147-6h127m-9-6 9 6-9 6"/>
+<path d="M548 66V106Q548 130 524 130H456m9-6-9 6 9 6M273 194v-41m-6 9 6-9 6 9"/>
+</g>
+<g fill="currentColor" font-size="24" text-anchor="middle" dominant-baseline="central">
+<text x="34" y="41">进入</text><text x="273" y="41">打开媒体</text><text x="548" y="41">时间轴正放</text>
+<text x="351" y="130">更新材质标量</text>
+<text x="34" y="219">离开</text><text x="273" y="219">时间轴反放</text><text x="548" y="219">关闭媒体</text></g></svg>
+<figcaption>依据 FADE 蓝图资源整理的事件示意，省略了引脚和具体延时。</figcaption></figure>
+<p>Movies 目录下的 12 个编号 FADE 蓝图均包含进出触发区、时间轴、材质标量和媒体开关的相关事件与函数。操作指南使用单独的界面蓝图，在点击时创建控件并添加到视口。</p>
+<details><summary>BP1L 与操作指南的事件和函数<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><pre><code>Movies/1L/FADE/BP1L.uasset
+ReceiveActorBeginOverlap
+ReceiveActorEndOverlap
+K2Node_Timeline
+SetScalarParameterValueOnMaterials
+OpenSource
+Close
+PlayFromStart
+Reverse
+
+UI/操作指南开关.uasset
+OnClicked
+CreateWidget
+AddToViewport</code></pre></details>
+<details><summary>12 个编号蓝图的资源位置<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><pre><code>Movies/1L/FADE/BP1L.uasset
+Movies/2E/FADE/BP2E.uasset
+Movies/3F/fade/BP3F.uasset
+Movies/4D/FADE/BP4D.uasset
+Movies/5K/fade/BP5K.uasset
+Movies/6H/fade/BP6H.uasset
+Movies/7G/fade/BP7G.uasset
+Movies/8B/fade/BP8B.uasset
+Movies/9C/FADE/BP9C.uasset
+Movies/X/FADE/BP10L.uasset
+Movies/11/FADE/BP11.uasset
+Movies/12/FADE/BP12.uasset</code></pre></details>
+
+</section>
+<section class="chapter" id="texture">
+<h2>人物动态与纹理处理</h2>
+
+<p>项目中的人物动态呈现以初始壁画和修复后彩色图像为基础，通过 AI 辅助局部动作制作与人工精修，控制人物轮廓、衣纹及相邻图像之间的边界。将静态底图与动态层独立管理，便于对照图像细节并接入交互播放。</p>
+<p>项目涉及 83 位神仙画像。这里选取白虎，对照初始贴图、彩色贴图与实际触发画面。</p>
+<div class="group murals"><figure class="photo "><button type="button" class="zoom" aria-label="放大图片，白虎，未修复贴图。"><img src="assets/prior.webp" width="466" height="813" alt="白虎，未修复贴图。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><figcaption>白虎，未修复贴图。</figcaption></figure><figure class="photo "><button type="button" class="zoom" aria-label="放大图片，白虎，对应的彩色贴图。"><img src="assets/mural.webp" width="466" height="834" alt="白虎，对应的彩色贴图。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><figcaption>白虎，对应的彩色贴图。</figcaption></figure></div>
+<figure class="film"><video controls playsinline muted  preload="none" width="1280" height="800" aria-label="白虎所在壁面的触发实录。对应工程中的 BP1L 和 Movies/1L 下的白虎视频。" poster="assets/tiger.jpg" src="assets/tiger.mp4"></video><figcaption>白虎所在壁面的触发实录。对应工程中的 BP1L 和 Movies/1L 下的白虎视频。</figcaption></figure>
+
+</section>
+<section class="chapter" id="exposure">
+<h2>室内外光照过渡与曝光适配</h2>
+
+<p>展厅室内外的照度差异使观众在进入室内时面临曝光适应和壁画可见度问题。通过分区后处理调整空间内的曝光与色彩表现，并结合室内补光和具有发光表现的环境雾，改善暗部层次及壁画细节的辨识度。</p>
+<figure class="film"><video controls playsinline muted  preload="none" width="1280" height="800" aria-label="正殿入口实录。跨过门槛时，庭院高光移出视野，室内梁架、立柱和壁画逐渐显现。" poster="assets/entry.jpg" src="assets/entry.mp4"></video><figcaption>正殿入口实录。跨过门槛时，庭院高光移出视野，室内梁架、立柱和壁画逐渐显现。</figcaption></figure>
+<p>方向光和天空光构成室外照明，室内布置点光源。进殿时主要观察檐下暗部、柱身轮廓和远墙人物能否分开辨认。</p>
+<table class=""><caption>按地图文件分别读取的属性，数值经四舍五入。录屏用于观察进殿过程，未与单一参数组逐帧绑定。</caption><thead><tr><th scope="col">工程版本</th><th scope="col">属性</th><th scope="col">记录值</th></tr></thead><tbody>
+<tr><th scope="row">默认地图</th><td>雾密度</td><td>0.0024</td></tr>
+<tr><th scope="row">默认地图</th><td>高度衰减</td><td>0.17691</td></tr>
+<tr><th scope="row">历史副本</th><td>曝光补偿</td><td>+0.12</td></tr>
+<tr><th scope="row">历史副本</th><td>饱和度 RGB</td><td>1.08 / 1.08 / 1.08</td></tr>
+<tr><th scope="row">历史副本</th><td>对比度 RGB</td><td>0.98 / 0.98 / 0.98</td></tr>
+<tr><th scope="row">自动存档</th><td>雾发光 RGB</td><td>0.399 / 0.735 / 0.866</td></tr></tbody></table>
+<details><summary>地图与后处理设置的版本依据<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><p>默认地图 yonglegong.umap 保留了 FogDensity 与 FogHeightFalloff。项目配置 DefaultEngine.ini 中，局部曝光的高光和阴影对比度比例均为 0.8。</p><p>历史副本 yonglegong(1).umap 中保留 PostProcessVolume、AutoExposureBias、ColorSaturation 与 ColorContrast。自动存档 yonglegong_Auto1.umap 还记录了 FogEmissive。现有文件无法确认录屏版本中分区体积的数量、范围与混合半径。</p></details>
+</section>
+<section class="chapter" id="mesh">
+<h2>三维资产轻量化</h2>
+
+<p>为降低虚拟展厅的资产负担，对三维网格、节点组织及纹理分辨率进行了调整，在控制几何和纹理资源体量的同时保留展厅轮廓和壁画表现。</p>
+<figure class="comparison"><div class="stack"><img src="assets/original.webp" width="1500" height="900" alt="原模型" loading="lazy"><img src="assets/lighter.webp" width="1500" height="900" alt="轻量化模型" loading="lazy"><i aria-hidden="true"></i><input aria-label="拖动对比轻量化模型与原模型" type="range" min="0" max="100" value="50"></div>
+ <figcaption><span>轻量化模型</span><span>同机位几何对照</span><span>原模型</span></figcaption></figure>
+<p class="note">按两个 GLB 的实际顶点、索引和节点变换，在 Blender 中使用同一正交机位与统一材质渲染。两版的屋脊构件、台基和前庭陈设也有变化。</p>
+<table class="measure"><caption>永乐宫(源）.glb 与永乐宫60万面.glb，按实际索引统计。</caption><thead><tr><th scope="col">文件内容</th><th scope="col">原模型</th><th scope="col">轻量化模型</th></tr></thead><tbody>
+<tr><th scope="row">三角形</th><td>4,568,269</td><td>854,305</td></tr>
+<tr><th scope="row">网格定义</th><td>144</td><td>198</td></tr>
+<tr><th scope="row">几何图元组</th><td>146</td><td>198</td></tr>
+<tr><th scope="row">节点总数</th><td>394</td><td>454</td></tr>
+<tr><th scope="row">场景根节点</th><td>159</td><td>235</td></tr>
+<tr><th scope="row">带网格的节点</th><td>144</td><td>198</td></tr>
+<tr><th scope="row">文件大小</th><td>378.44 MB</td><td>276.77 MB</td></tr></tbody></table>
+<p>三角形数量下降约 81.3%，网格定义和节点数量增加。两版保留了相同尺寸的长幅贴图，轻量化版中可读取的 8192 像素方图减少，4096 像素方图增加。</p>
+<table class="measure"><caption>按 GLB 内嵌图像逐项读取尺寸，单位为张。</caption><thead><tr><th scope="col">内嵌图像尺寸</th><th scope="col">原模型</th><th scope="col">轻量化模型</th></tr></thead><tbody>
+<tr><th scope="row">1024 × 512</th><td>0</td><td>1</td></tr>
+<tr><th scope="row">1024 × 1024</th><td>53</td><td>50</td></tr>
+<tr><th scope="row">2048 × 2048</th><td>9</td><td>8</td></tr>
+<tr><th scope="row">4096 × 4096</th><td>0</td><td>11</td></tr>
+<tr><th scope="row">8192 × 8192</th><td>4</td><td>1</td></tr>
+<tr><th scope="row">12582 × 800</th><td>1</td><td>1</td></tr>
+<tr><th scope="row">未能读取尺寸</th><td>0</td><td>7</td></tr></tbody></table>
+<details><summary>本次核算 · Python <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><pre><code>total = 0
+for mesh in glb[&quot;meshes&quot;]:
+    for p in mesh[&quot;primitives&quot;]:
+        assert p.get(&quot;mode&quot;, 4) == 4
+        key = p.get(&quot;indices&quot;, p[&quot;attributes&quot;][&quot;POSITION&quot;])
+        total += glb[&quot;accessors&quot;][key][&quot;count&quot;] // 3</code></pre></details>
+<figure class="film"><video controls playsinline muted  preload="none" width="1280" height="800" aria-label="UE 展厅漫游实录。沿壁面移动，观察立柱、梁架和连续壁画之间的空间关系。" poster="assets/tour.jpg" src="assets/tour.mp4"></video><figcaption>UE 展厅漫游实录。沿壁面移动，观察立柱、梁架和连续壁画之间的空间关系。</figcaption></figure>
+
+</section></article>
+ <div class="wrap next"><a href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 全部作品</a><a href="beat.html">顶飞交响曲 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+</main>
+<footer class="wrap"><a href="index.html">孙昱琦的作品集</a><nav aria-label="页脚导航"><a href="index.html">首页</a><a href="beat.html">顶飞交响曲</a><a href="undefined.html">Undefined</a><a href="hongshan.html">红山文化</a><a href="palace.html" aria-current="page">永乐宫</a></nav><a href="#top">回到顶部 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></footer>
+<dialog id="viewer" aria-label="图片与演示"><form method="dialog"><button class="magnify" type="button" aria-label="查看原始尺寸"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><button autofocus aria-label="关闭"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14m0-14L5 19"/></svg></button></form><div class="media"></div><p></p></dialog>
+</body></html>

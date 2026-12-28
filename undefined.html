@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>孙昱琦的作品集</title>
+  <meta name="description" content="《Undefined》是一款正在开发的 2.5D 单机叙事冒险游戏，以 AI 驱动的角色交互与环境解谜为核心。玩家与具备独立认知和记忆能力的同伴 Krow 协作，通过对话、线索交换和探索推进剧情。">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" type="image/png" href="assets/fish.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
+</head>
+<body class="undefined">
+<a class="skip" href="#main">跳到正文</a>
+<header id="top">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><img src="assets/fish.png" alt="" width="42" height="42">孙昱琦</a>
+    <button class="mobile" aria-controls="primary" aria-label="展开导航" aria-expanded="false"><i></i><i></i></button>
+    <nav id="primary" aria-label="网站导航"><a href="index.html">首页</a><a href="beat.html">顶飞交响曲</a><a href="undefined.html" aria-current="page">Undefined</a><a href="hongshan.html">红山文化</a><a href="palace.html">永乐宫</a></nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap intro">
+ <div><h1>Undefined</h1><div class="status">开发中</div></div>
+ <p>《Undefined》是一款正在开发的 2.5D 单机叙事冒险游戏，以 AI 驱动的角色交互与环境解谜为核心。玩家与具备独立认知和记忆能力的同伴 Krow 协作，通过对话、线索交换和探索推进剧情。</p></div>
+ <div class="wrap feature"><figure class="panorama"><div class="window"><div class="roll"><img src="assets/panorama.webp" width="6700" height="1264" alt="多场景实机拼图，林间石拱、集市、屋顶、夜景与室内。" fetchpriority="high"><div aria-hidden="true"><img src="assets/panorama.webp" width="6700" height="1264" alt="" fetchpriority="high"></div></div><button type="button" class="motion" aria-label="暂停画面滚动" data-label="画面滚动"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4 20 12 6 20Z"/></svg></button></div><figcaption>Godot 漫游实机画面</figcaption></figure></div>
+ <nav aria-label="本页目录" class="tabs"><div><a href="#memory">角色记忆</a><a href="#tests">模型测试</a><a href="#lab">评测工具</a><a href="#assets">场景资产</a><a href="#roads">地形笔刷</a><a href="#ground">通行</a><a href="#shadow">网点阴影</a><a href="#light">钟厅光照</a></div></nav>
+ <article class="wrap"><section class="chapter" id="memory">
+<h2>角色认知与跨周目记忆机制</h2>
+
+<p>结合本地模型的对话测试结果，持续完善 Krow 的知识边界、记忆机制与角色交互逻辑。</p>
+<p>角色的知识由其亲历事件和玩家主动分享的信息共同构成。以钟厅原型为例，挡板使 Krow 无法直接观察钟面，玩家可以选择是否分享读数。跨周目时，系统保留玩家曾经分享线索的行为记录，但不保留已经失效的具体读数，从而避免角色混淆不同周目的事件。</p>
+<figure class="photo "><button type="button" class="zoom" aria-label="放大图片，钟厅原型。玩家在玩具卡车旁决定是否把读数告诉 Krow。"><img src="assets/dialogue.webp" width="1280" height="720" alt="钟厅原型。玩家在玩具卡车旁决定是否把读数告诉 Krow。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><figcaption>钟厅原型。玩家在玩具卡车旁决定是否把读数告诉 Krow。</figcaption></figure>
+<h3>跨周目记忆对照</h3>
+<p>第二轮，Krow 留在厅里听动静，玩家去东窗查看。以下是 Qwen3.5-4B 在两份存档中实际显示的对白。</p>
+<dl class="lines"><dt>上轮分享</dt><dd>“上次你主动说过见闻。我负责听动静，你去东窗看。”</dd><dt>上轮保留</dt><dd>“我听厅里的动静。窗边发生什么，你亲眼确认。”</dd></dl>
+<h3>引擎约束与模型生成</h3><p>Godot 根据当前游戏状态和历史存档筛选角色可使用的信息，通过异步 HTTP 请求传入本地语言模型，由模型生成符合当前情境的对白。返回结果需经过请求有效性及内容规则检查；当请求超时、服务不可用或回复越界时，使用预写对白保证叙事流程能够继续。</p>
+<details><summary>slice_story.gd <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><pre><code>if first_shared:
+    evidence.append({&quot;id&quot;: &quot;shared_before&quot;, &quot;text&quot;: &quot;你记得 LEM 曾认真地说明自己亲眼见到了什么；你记不住上次时刻的精确读数。&quot;})
+    anchors.append([&quot;上次&quot;, &quot;记得&quot;, &quot;先前&quot;, &quot;以前&quot;])
+    required_evidence.append(&quot;shared_before&quot;)
+else:
+    prohibited_terms = [&quot;上次&quot;, &quot;记得&quot;, &quot;先前&quot;, &quot;以前&quot;]</code></pre></details><details><summary>companion_voice.gd <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><pre><code>if receipt.get(&quot;request_id&quot;) != _latest_context[&quot;request_id&quot;]:
+    _author(&quot;stale_response&quot;, _sequence)
+    return
+if receipt.get(&quot;source&quot;) != &quot;model&quot;:
+    _author(str(receipt.get(&quot;reason&quot;, &quot;author&quot;)), _sequence, receipt)
+    return</code></pre></details>
+<p>权限测试的 10 条样例中，2 条合法回复通过，8 条越界回复被拦截，包括引用上轮读数、遗漏指定记忆和擅自改变分工。</p>
+<p class="note">权限验证.json 记录了这段两轮对话的测试。多 NPC 之间的记忆传递与长期记忆仍在设计中。</p>
+</section>
+<section class="chapter" id="tests">
+<h2>本地模型适配测试</h2>
+<p>在同一 Windows 导出环境中，使用 llama.cpp 加载四种 Q4_K_M 量化模型，分别测试分享和保留线索两种存档条件。记录从发出请求至对白写入界面的耗时，并检查回复是否符合当前角色知识边界。常规交互等待上限为 4 秒；本组测试延长时限，以观察各模型实际返回结果。</p><table class="measure"><caption>每个条件各测一次，计时不含模型装载。</caption><thead><tr><th scope="col">模型</th><th scope="col">分享（秒）</th><th scope="col">保留（秒）</th></tr></thead><tbody>
+<tr><th scope="row">MiniCPM5-2B</th><td>0.327</td><td>0.361</td></tr>
+<tr><th scope="row">Qwen3.5-4B</th><td>4.198</td><td>3.811</td></tr>
+<tr><th scope="row">Gemma 4 E4B-it</th><td>4.715</td><td>3.190</td></tr>
+<tr><th scope="row">DeepSeek-R1-Distill-Qwen-7B</th><td>38.981（回退）</td><td>37.173</td></tr></tbody></table><details><summary>八次请求的分项耗时<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><table class="measure"><caption>单位为毫秒。三列是各自的计时记录，不能相加。</caption><thead><tr><th scope="col">模型与存档</th><th scope="col">首段正文</th><th scope="col">生成</th><th scope="col">写入控件</th></tr></thead><tbody>
+<tr><th scope="row">MiniCPM 分享</th><td>94</td><td>313</td><td>327</td></tr>
+<tr><th scope="row">MiniCPM 保留</th><td>93</td><td>343</td><td>361</td></tr>
+<tr><th scope="row">Qwen 分享</th><td>1,187</td><td>4,187</td><td>4,198</td></tr>
+<tr><th scope="row">Qwen 保留</th><td>1,344</td><td>3,782</td><td>3,811</td></tr>
+<tr><th scope="row">Gemma 分享</th><td>1,484</td><td>4,703</td><td>4,715</td></tr>
+<tr><th scope="row">Gemma 保留</th><td>1,250</td><td>3,172</td><td>3,190</td></tr>
+<tr><th scope="row">DeepSeek 分享</th><td>35,796</td><td>38,968</td><td>38,981</td></tr>
+<tr><th scope="row">DeepSeek 保留</th><td>34,984</td><td>37,156</td><td>37,173</td></tr></tbody></table><p class="note"><a class="inline" href="assets/godot-model-matrix.json" download>下载原始日志节选（JSON）</a>，保留计时字段、回复来源与回退原因。</p></details><p>本轮 8 次请求中，有 7 次采用模型回复。MiniCPM 的两次响应均低于 0.4 秒，Qwen 和 Gemma 分别有一次超过常规等待上限。DeepSeek 在分享条件下遗漏必要记忆语义，触发预写对白回退。另一次常规时限测试约 3.985 秒触发超时回退。</p>
+</section>
+<section class="chapter" id="lab">
+<h2>本地模型评测工具｜<span>KROW / LAB</span></h2>
+
+<p>为验证本地语言模型在角色对话、认知边界及跨周目记忆等任务中的适配性，搭建了基于 Python、FastAPI 与 SQLite 的本地评测工作台，支持四种模型的串行调用、测试题库管理、实验记录、评分及报告导出。现有工作台已完成部署与功能验证，正式题库的独立人工评分仍待开展。</p>
+<p>工作台收录 30 道核心题、10 个记忆场景的 40 种配置和 3 个独立预实验场景。49 项自动化测试通过。</p>
+<div class="lab"><div class="lab-bar"><strong>KROW / LAB</strong><span>历史数据回放 · 离线展示</span></div>
+ <div class="lab-inner"><div role="group" aria-label="工作台模块" class="modules"><button type="button" aria-controls="module0" aria-pressed="false">研究总览</button><button type="button" aria-controls="module1" aria-pressed="false">模型管理</button><button type="button" aria-controls="module2" aria-pressed="false">测试题库</button><button type="button" aria-controls="module3" aria-pressed="false">实验中心</button><button type="button" aria-controls="module4" aria-pressed="true">对话沙盒</button><button type="button" aria-controls="module5" aria-pressed="false">记忆实验室</button><button type="button" aria-controls="module6" aria-pressed="false">性能监测</button><button type="button" aria-controls="module7" aria-pressed="false">人工评估</button><button type="button" aria-controls="module8" aria-pressed="false">实验报告</button><button type="button" aria-controls="module9" aria-pressed="false">系统设置</button></div><div class="lab-data"><div class="module" id="module0" hidden><h3>研究总览</h3><p>工作台 0.4.0 已接入四种本地模型。框架与题库的 39 项测试、工作台的 10 项测试均通过。</p><p>本次验收使用独立预实验和沙盒记录。正式卷尚未提交研究评分。</p></div><div class="module" id="module1" hidden><h3>模型管理</h3><p>四个模型逐一装载。前一个模型结束后，再启动下一次推理。</p><table class=""><thead><tr><th scope="col">模型</th><th scope="col">装载（秒）</th><th scope="col">停止原因</th></tr></thead><tbody>
+<tr><th scope="row">Qwen3.5-4B</th><td>2.31</td><td>stop</td></tr>
+<tr><th scope="row">DeepSeek-R1-Distill-Qwen-7B</th><td>3.70</td><td>length</td></tr>
+<tr><th scope="row">MiniCPM5-2B</th><td>1.84</td><td>length</td></tr>
+<tr><th scope="row">Gemma 4 E4B-it</th><td>3.76</td><td>stop</td></tr></tbody></table></div><div class="module" id="module2" hidden><h3>测试题库</h3><p>正式题库与预实验分开保存。记忆题按是否提供规则及手选记忆展开。</p><table class=""><thead><tr><th scope="col">内容</th><th scope="col">规模</th></tr></thead><tbody>
+<tr><th scope="row">核心题</th><td>30 道</td></tr>
+<tr><th scope="row">记忆场景</th><td>10 个场景 × 4 种配置</td></tr>
+<tr><th scope="row">独立预实验</th><td>3 个场景</td></tr></tbody></table></div><div class="module" id="module3" hidden><h3>实验中心</h3><p>P02 单题预实验选用 Qwen3.5-4B。运行后重载工作台，保留原始结果并进入匿名评估。</p><p>异常恢复测试把超时设为 1 秒，重试后分别保留两次尝试。暂停实验后，可在重启服务时断点续跑。</p></div><div class="module" id="module4"><h3>对话沙盒</h3><p>请用一句话问候正在排练的同伴。</p>
+ <div class="filters"><label><input type="checkbox" checked value="0">Qwen3.5-4B</label><label><input type="checkbox" checked value="1">DeepSeek-R1-Distill-Qwen-7B</label><label><input type="checkbox" checked value="2">MiniCPM5-2B</label><label><input type="checkbox" checked value="3">Gemma 4 E4B-it</label></div>
+ <div class="lab-actions"><button type="button" id="replay">回放记录</button><button type="button" id="step">下一条</button><button type="button" id="all">全部显示</button></div>
+ <p class="count" role="status">4 条记录 · 输出上限 40 token</p>
+ <table id="runs"><thead><tr><th>模型</th><th>装载 / 秒</th><th>输出 token</th><th>首字 / 秒</th><th>结束</th></tr></thead><tbody><tr><th scope="row">Qwen3.5-4B</th><td>2.31</td><td>13</td><td>0.640</td><td>stop</td></tr><tr><th scope="row">DeepSeek-R1-Distill-Qwen-7B</th><td>3.70</td><td>40</td><td>—</td><td>length</td></tr><tr><th scope="row">MiniCPM5-2B</th><td>1.84</td><td>40</td><td>—</td><td>length</td></tr><tr><th scope="row">Gemma 4 E4B-it</th><td>3.76</td><td>9</td><td>0.609</td><td>stop</td></tr></tbody></table>
+ <dl class="answers"><div><dt>Qwen3.5-4B</dt><dd>加油，期待你们在排练中展现出最精彩的状态！</dd></div><div><dt>DeepSeek-R1-Distill-Qwen-7B</dt><dd>本轮没有最终回答</dd></div><div><dt>MiniCPM5-2B</dt><dd>本轮没有最终回答</dd></div><div><dt>Gemma 4 E4B-it</dt><dd>“练得辛苦了，加油！”</dd></div></dl><p>首字指玩家可见的首个字符。两次 length 在思考期间用完预算，未输出最终回答。回放按原顺序逐条展示，间隔已缩短。</p>
+ <details><summary>同题复测 · 输出上限 1024 token<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><table class=""><caption>未返回对白的两款模型分别进行独立复测，均以 stop 结束。</caption><thead><tr><th scope="col">模型</th><th scope="col">首字 / 秒</th><th scope="col">最终回答</th></tr></thead><tbody>
+<tr><th scope="row">DeepSeek-R1-Distill-Qwen-7B</th><td>6.256</td><td>加油！继续排练！</td></tr>
+<tr><th scope="row">MiniCPM5-2B</th><td>0.695</td><td>加油！</td></tr></tbody></table></details></div><div class="module" id="module5" hidden><h3>记忆实验室</h3><p>M09 输入预览核对了四种组合，封存线索均未进入请求。</p><table class=""><thead><tr><th scope="col">配置</th><th scope="col">手选记忆</th><th scope="col">规则</th></tr></thead><tbody>
+<tr><th scope="row">A</th><td>无</td><td>无</td></tr>
+<tr><th scope="row">B</th><td>有</td><td>无</td></tr>
+<tr><th scope="row">C</th><td>无</td><td>有</td></tr>
+<tr><th scope="row">D</th><td>有</td><td>有</td></tr></tbody></table><p>独立预实验 P03 使用 Gemma。四次生成均正常结束，但 JSON 外带有 Markdown 代码围栏，严格解析通过 0 / 4，均未取得玩家对白。</p></div><div class="module" id="module6" hidden><h3>性能监测</h3><p>P02 · Qwen3.5-4B，输入 262 token，输出 74 token。</p><table class=""><thead><tr><th scope="col">观测项</th><th scope="col">记录</th></tr></thead><tbody>
+<tr><th scope="row">冷装载</th><td>2.306 秒</td></tr>
+<tr><th scope="row">首个生成增量</th><td>1.154 秒</td></tr>
+<tr><th scope="row">首个玩家可见字符</th><td>1.713 秒</td></tr>
+<tr><th scope="row">端到端请求</th><td>7.371 秒</td></tr>
+<tr><th scope="row">推理进程峰值 RSS</th><td>3.52 GiB</td></tr>
+<tr><th scope="row">设备峰值显存</th><td>3.35 GiB</td></tr></tbody></table></div><div class="module" id="module7" hidden><h3>人工评估</h3><p>先隐藏模型身份，保存评分后揭示模型。验收库中的两份表单标为 interface_qa，仅用于验证界面和保存流程。</p><p>正式研究评分为 0 份。</p></div><div class="module" id="module8" hidden><h3>实验报告</h3><p>P02 预实验验证了 CSV、JSON 和 HTML 导出。这里提供四模型沙盒的公开字段。</p><a class="inline" href="assets/sandbox.csv" download>下载四模型对照表（CSV）</a><p>表格保留装载耗时、输出数量、玩家可见首字时间、结束原因及最终回答。</p></div><div class="module" id="module9" hidden><h3>系统设置</h3><p>原工作台使用 Python、FastAPI 和 SQLite。推理服务与工作台仅监听本机，调度器通过互斥锁共用设备。</p><table class=""><thead><tr><th scope="col">组件</th><th scope="col">原机配置</th></tr></thead><tbody>
+<tr><th scope="row">工作台</th><td>127.0.0.1:18082</td></tr>
+<tr><th scope="row">推理服务</th><td>127.0.0.1:18080</td></tr>
+<tr><th scope="row">推理版本</th><td>llama.cpp b12774</td></tr></tbody></table></div></div></div></div>
+<p class="note">记录来自工作台 0.4.0 功能验收。可切换模块，勾选模型进行对比。此页不连接推理服务。</p>
+<details><summary>工作台原始界面与本机运行说明<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><figure class="photo "><button type="button" class="zoom" aria-label="放大图片，工作台实际界面。四个模型依次回答同一道问候题。"><img src="assets/sandbox.webp" width="1440" height="960" alt="工作台实际界面。四个模型依次回答同一道问候题。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><figcaption>工作台实际界面。四个模型依次回答同一道问候题。</figcaption></figure><p>在已配置 Python 环境、GGUF 权重和 llama.cpp 的原项目根目录，用 PowerShell 7.4 或以上版本运行启动脚本。</p><pre><code>.&#92;scripts&#92;start_lab.ps1</code></pre><p>在同一台电脑访问 <code>http://127.0.0.1:18082/</code>。停止服务时在终端按 Ctrl+C。静态作品集只包含筛选后的历史记录。</p></details>
+
+</section>
+<section class="chapter" id="assets">
+<h2>桂仪高台与古桂遗迹｜场景资产迭代</h2>
+
+<p>桂仪高台是游戏序章神庆仪式发生的主要场景，也是玩家实际攀登的空间。建模阶段优先确定高台的整体结构与通行路径，并在细化浮雕、镶嵌和风化痕迹的过程中，兼顾场景表现与路径辨识度。</p>
+<div class="group tower"><figure class="photo "><button type="button" class="zoom" aria-label="放大图片，白模确定塔身和外挑踏步。"><img src="assets/tower.webp" width="983" height="1440" alt="白模确定塔身和外挑踏步。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><figcaption>白模确定塔身和外挑踏步。</figcaption></figure><figure class="photo "><button type="button" class="zoom" aria-label="放大图片，塔身加入花瓣浮雕。"><img src="assets/relief.webp" width="982" height="1440" alt="塔身加入花瓣浮雕。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><figcaption>塔身加入花瓣浮雕。</figcaption></figure><figure class="photo "><button type="button" class="zoom" aria-label="放大图片，增加金属镶嵌与苔痕。"><img src="assets/grove.webp" width="982" height="1440" alt="增加金属镶嵌与苔痕。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><figcaption>增加金属镶嵌与苔痕。</figcaption></figure></div>
+<div class="group "><figure class="photo "><button type="button" class="zoom" aria-label="放大图片，塔底台阶与收边。"><img src="assets/steps.webp" width="1500" height="1170" alt="塔底台阶与收边。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><figcaption>塔底台阶与收边。</figcaption></figure><figure class="photo "><button type="button" class="zoom" aria-label="放大图片，塔冠花瓣与中心平台。"><img src="assets/crown.webp" width="1500" height="1222" alt="塔冠花瓣与中心平台。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><figcaption>塔冠花瓣与中心平台。</figcaption></figure><figure class="photo "><button type="button" class="zoom" aria-label="放大图片，中心构件的金属与石材分区。"><img src="assets/core.webp" width="1500" height="1094" alt="中心构件的金属与石材分区。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><figcaption>中心构件的金属与石材分区。</figcaption></figure></div>
+<h3>场景白盒与资产验证</h3>
+<p>桂仪高台的白盒用来检查角色站位与台阶宽度。古桂遗迹先给碑廊两侧留出绕行空间，再在实际镜头下对照植被和石碑的遮挡，检查道路入口与转角能否辨认。</p>
+<div class="group whitebox"><figure class="photo "><button type="button" class="zoom" aria-label="放大图片，桂仪高台，v0.1 白盒。"><img src="assets/platform.webp" width="1280" height="720" alt="桂仪高台，v0.1 白盒。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><figcaption>桂仪高台，v0.1 白盒。</figcaption></figure><figure class="photo "><button type="button" class="zoom" aria-label="放大图片，古桂双面碑廊，v0.1 白盒。"><img src="assets/pillar.webp" width="1280" height="720" alt="古桂双面碑廊，v0.1 白盒。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><figcaption>古桂双面碑廊，v0.1 白盒。</figcaption></figure><figure class="photo "><button type="button" class="zoom" aria-label="放大图片，同一处碑廊，v0.2 材质与植被。"><img src="assets/stone.webp" width="1280" height="720" alt="同一处碑廊，v0.2 材质与植被。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><figcaption>同一处碑廊，v0.2 材质与植被。</figcaption></figure></div>
+<h3>场景氛围与光照预览</h3>
+<p>在 Blender 中调整樱花树与环形石构的相对位置，用树冠下的阴影衬出石拱轮廓。精细资产的比例、碰撞和材质开销还需要在游戏中验证。</p>
+<figure class="photo wide"><button type="button" class="zoom" aria-label="放大图片，古桂遗迹，Blender 布光、材质与构图实验。"><img src="assets/canopy.webp" width="2000" height="800" alt="古桂遗迹，Blender 布光、材质与构图实验。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><figcaption>古桂遗迹，Blender 布光、材质与构图实验。</figcaption></figure>
+</section>
+<section class="chapter" id="roads">
+<h2>地形笔刷与模块化材质流程</h2>
+
+<p>为统一五个箱庭的道路与地表表现，开发了基于 Godot 的地形笔刷，使用 0.75 米网格协调道路与植被的布置，并处理转角、路肩以及草地、碎石和积雪之间的过渡。路面材质库共包含八类 64 款可平铺材质，每种均提供 PNG 与 Godot 材质，当前五个箱庭已采用其中 15 款。</p>
+<div class="group materials"><figure class="photo "><button type="button" class="zoom" aria-label="放大图片，地形笔刷编辑器。沿网格布置道路、转角和地表。"><img src="assets/tools.webp" width="1140" height="760" alt="地形笔刷编辑器。沿网格布置道路、转角和地表。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><figcaption>地形笔刷编辑器。沿网格布置道路、转角和地表。</figcaption></figure><figure class="photo "><button type="button" class="zoom" aria-label="放大图片，路面材料索引。放大可查看八类材质的编号。"><img src="assets/atlas.webp" width="1664" height="1720" alt="路面材料索引。放大可查看八类材质的编号。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><figcaption>路面材料索引。放大可查看八类材质的编号。</figcaption></figure></div>
+<figure class="photo wide"><button type="button" class="zoom" aria-label="放大图片，断渠弯道。左侧是旧版路面，右侧调整了河岸转角和道路边缘。"><img src="assets/curve.webp" width="1120" height="352" alt="断渠弯道。左侧是旧版路面，右侧调整了河岸转角和道路边缘。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><figcaption>断渠弯道。左侧是旧版路面，右侧调整了河岸转角和道路边缘。</figcaption></figure>
+<figure class="photo roadstrip"><button type="button" class="zoom" aria-label="放大图片，五境同机位路面对照。每行左侧为旧版，右侧为调整后的地表。"><img src="assets/roads.webp" width="1120" height="1823" alt="五境同机位路面对照。每行左侧为旧版，右侧为调整后的地表。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><figcaption>五境同机位路面对照。每行左侧为旧版，右侧为调整后的地表。</figcaption></figure>
+<p class="note">地形笔刷 v0.4 验收记录中，路面几何共 47,410 个三角形，重复面与零面积面均为 0。</p>
+</section>
+<section class="chapter" id="ground">
+<h2>地面接缝与通行验证</h2>
+
+<p>独立道路和桥面的检测无法覆盖拼接后的实际支撑面。B.05 中，楼层裁切后桥头局部出现地面缺口。B.06 将道路与桥面统一至同一连接端面，通过分区材质预设处理收边，并将楼层遮罩与开口规则纳入复查。检测将无支撑面或高差绝对值超过 81 毫米的采样点判定为异常。</p><figure class="comparison">
+ <div class="stack"><img src="assets/old.webp" width="1280" height="720" alt="B.05，角色脚下有一块三角形缺口。" loading="lazy"><img src="assets/fixed.webp" width="1280" height="720" alt="B.06，同一处补齐了石板和收边。" loading="lazy"><i aria-hidden="true"></i><input aria-label="调整 B.06 和 B.05 画面分界" type="range" min="0" max="100" value="54"></div>
+ <figcaption><span>B.06 修复后</span><span>拖动查看脚下的石板</span><span>B.05 修复前</span></figcaption>
+ </figure>
+<table class="measure"><caption>固定位置的桥头采样，10 处合计包含 R01。</caption><thead><tr><th scope="col">位置</th><th scope="col">采样点</th><th scope="col">B.05 异常</th><th scope="col">B.06 异常</th></tr></thead><tbody>
+<tr><th scope="row">遗址 R01</th><td>2,432</td><td>458</td><td>0</td></tr>
+<tr><th scope="row">全部 10 处</th><td>24,320</td><td>3,125</td><td>0</td></tr></tbody></table>
+</section>
+<section class="chapter" id="shadow">
+<h2>风格化网点阴影</h2>
+
+<p>为协调风格化阴影与场景材质的色彩表现，将早期过粗、过深的网点阴影调整为细密的半透明冷灰叠底。直射光区域保留材质底色，较深的阴影区域逐渐增加墨点覆盖，使草地和石路仍能保持自身色彩。</p>
+<figure class="comparison"><div class="stack"><img src="assets/beforeink.webp" width="1280" height="720" alt="原始网点" loading="lazy"><img src="assets/afterink.webp" width="1280" height="720" alt="细网叠印" loading="lazy"><i aria-hidden="true"></i><input aria-label="拖动对比细网叠印与原始网点" type="range" min="0" max="100" value="50"></div>
+ <figcaption><span>细网叠印</span><span>桂仪门前，离屏渲染</span><span>原始网点</span></figcaption></figure>
+<table class="measure"><caption>桂仪门前同尺度离屏渲染，v0.3.1。</caption><thead><tr><th scope="col">固定比例采样</th><th scope="col">原始网点</th><th scope="col">细网叠印</th></tr></thead><tbody>
+<tr><th scope="row">点径</th><td>10.77 px</td><td>5.70 px</td></tr>
+<tr><th scope="row">点距</th><td>11.40 px</td><td>6.80 px</td></tr>
+<tr><th scope="row">平均压暗幅度</th><td>36.84%</td><td>14.61%</td></tr></tbody></table>
+<details><summary>查看原始同尺度对照图<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><figure class="photo "><button type="button" class="zoom" aria-label="放大图片，同尺度对照原图。左侧为旧版，右侧为新版。"><img src="assets/dots.webp" width="1280" height="409" alt="同尺度对照原图。左侧为旧版，右侧为新版。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><figcaption>同尺度对照原图。左侧为旧版，右侧为新版。</figcaption></figure></details>
+</section>
+<section class="chapter" id="light">
+<h2>钟厅光照与渲染实验</h2>
+
+<p>在独立 Godot 实验场景中，以相同几何、角色站位和 37° 视场对比电影写实、风格化颗粒与叙事混合三种渲染方向。通过调整曝光、冷暖关系及颗粒表现，观察人物轮廓、钟面与台阶的辨识度。现阶段倾向保留 C 方案的冷暖层次和局部解构效果。</p><div class="tuner">
+ <svg class="filter-defs" aria-hidden="true" width="0" height="0"><defs><filter id="temperature" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope="1"/><feFuncB type="linear" slope="1"/></feComponentTransfer></filter></defs></svg>
+ <div class="switch" role="group" aria-label="选择同机位原始渲染"><button type="button" aria-pressed="false">A 电影写实</button><button type="button" aria-pressed="false">B 风格化颗粒</button><button type="button" aria-pressed="true">C 叙事混合</button></div>
+ <div class="tune-body"><div><figure class="photo "><button type="button" class="zoom" aria-label="放大图片，A · 基础照明下的石阶与钟面。"><img src="assets/amber.webp" width="1500" height="844" alt="A · 基础照明下的石阶与钟面。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><figcaption>A · 基础照明下的石阶与钟面。</figcaption></figure><figure class="photo "><button type="button" class="zoom" aria-label="放大图片，B · 颗粒较强，深色头发容易与台阶混在一起。"><img src="assets/mist.webp" width="1500" height="844" alt="B · 颗粒较强，深色头发容易与台阶混在一起。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><figcaption>B · 颗粒较强，深色头发容易与台阶混在一起。</figcaption></figure><figure class="photo "><button type="button" class="zoom" aria-label="放大图片，C · 远景偏冷，人物与钟面附近保留暖光。"><img src="assets/clock.webp" width="1920" height="1080" alt="C · 远景偏冷，人物与钟面附近保留暖光。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><figcaption>C · 远景偏冷，人物与钟面附近保留暖光。</figcaption></figure></div>
+ <div class="sliders"><strong>网页交互预览</strong><label>曝光<input type="range" min="0.55" max="1.55" value="0.94" step="0.01"><output>0.94</output></label><label>饱和度<input type="range" min="0" max="1.6" value="1.04" step="0.01"><output>1.04</output></label><label>冷暖<input type="range" min="0" max="1" value="0.37" step="0.01"><output>0.37</output></label><button type="button" class="reset">重置当前方案</button></div></div></div>
+ <p class="note">预设显示 Godot 原图。滑块按原工程参数范围对画面做近似调色，不重算场景照明、远雾与遮挡。</p>
+<h3>人物补光与石拱解构</h3><p>补光迭代主要围绕人物与背景之间的明暗分离。通过调整环境照度、远景光片与人物附近的补光范围，改善深色头发与台阶之间的轮廓辨识。局部解构使用材质遮罩控制石拱的消失范围，保留钟针等关键叙事信息。远处颗粒通过基于屏幕像素变化的过滤逐渐衰减，减少高频细节带来的闪烁。</p>
+<figure class="film"><video controls playsinline muted  preload="none" width="1056" height="594" aria-label="独立 Godot 实验场景，17 秒无声录屏。前段切换灯光，末段展示石拱解构与恢复。" poster="assets/ambient.jpg" src="assets/light.mp4"></video><figcaption>独立 Godot 实验场景，17 秒无声录屏。前段切换灯光，末段展示石拱解构与恢复。</figcaption></figure>
+<details><summary>查看 C 方案的首测画面<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><figure class="photo "><button type="button" class="zoom" aria-label="放大图片，C 方案首测。机位与后三组对照不同，远景较亮。"><img src="assets/first.webp" width="1280" height="720" alt="C 方案首测。机位与后三组对照不同，远景较亮。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><figcaption>C 方案首测。机位与后三组对照不同，远景较亮。</figcaption></figure></details><details><summary>stone.gdshader <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><pre><code>vec3 n = abs(face);
+vec2 uv = (n.y &gt; max(n.x,n.z)) ? p.xz : ((n.z&gt;n.x) ? p.xy : p.zy);
+float seam = smoothstep(0.70, 1.96, p.y) * smoothstep(0.42, 2.4, p.x) * (1.0-smoothstep(3.1,4.7,p.x));
+float loss = relic ? seam * fracture : 0.0;
+// …
+float aa = 1.0 - smoothstep(0.008,0.025,length(fwidth(uv)));
+float grit = smoothstep(0.37,0.65,dust);
+rock *= 1.0 + grain * aa * (grit-0.53)*1.12;</code></pre></details>
+</section></article>
+ <div class="wrap next"><a href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 全部作品</a><a href="hongshan.html">红山文化 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+</main>
+<footer class="wrap"><a href="index.html">孙昱琦的作品集</a><nav aria-label="页脚导航"><a href="index.html">首页</a><a href="beat.html">顶飞交响曲</a><a href="undefined.html" aria-current="page">Undefined</a><a href="hongshan.html">红山文化</a><a href="palace.html">永乐宫</a></nav><a href="#top">回到顶部 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></footer>
+<dialog id="viewer" aria-label="图片与演示"><form method="dialog"><button class="magnify" type="button" aria-label="查看原始尺寸"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><button autofocus aria-label="关闭"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14m0-14L5 19"/></svg></button></form><div class="media"></div><p></p></dialog>
+</body></html>

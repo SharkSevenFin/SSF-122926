@@ -1,0 +1,74 @@
+[
+  {
+    "model": "qwen3.5-4b",
+    "condition": "private",
+    "first_content_ms": 1344.0,
+    "generation_ms": 3782.0,
+    "client_ms": 3811,
+    "source": "model",
+    "reason": ""
+  },
+  {
+    "model": "qwen3.5-4b",
+    "condition": "shared",
+    "first_content_ms": 1187.0,
+    "generation_ms": 4187.0,
+    "client_ms": 4198,
+    "source": "model",
+    "reason": ""
+  },
+  {
+    "model": "minicpm5-2b",
+    "condition": "private",
+    "first_content_ms": 93.0,
+    "generation_ms": 343.0,
+    "client_ms": 361,
+    "source": "model",
+    "reason": ""
+  },
+  {
+    "model": "minicpm5-2b",
+    "condition": "shared",
+    "first_content_ms": 94.0,
+    "generation_ms": 313.0,
+    "client_ms": 327,
+    "source": "model",
+    "reason": ""
+  },
+  {
+    "model": "gemma-4-e4b-it",
+    "condition": "private",
+    "first_content_ms": 1250.0,
+    "generation_ms": 3172.0,
+    "client_ms": 3190,
+    "source": "model",
+    "reason": ""
+  },
+  {
+    "model": "gemma-4-e4b-it",
+    "condition": "shared",
+    "first_content_ms": 1484.0,
+    "generation_ms": 4703.0,
+    "client_ms": 4715,
+    "source": "model",
+    "reason": ""
+  },
+  {
+    "model": "deepseek-r1-distill-qwen-7b",
+    "condition": "private",
+    "first_content_ms": 34984.0,
+    "generation_ms": 37156.0,
+    "client_ms": 37173,
+    "source": "model",
+    "reason": ""
+  },
+  {
+    "model": "deepseek-r1-distill-qwen-7b",
+    "condition": "shared",
+    "first_content_ms": 35796.0,
+    "generation_ms": 38968.0,
+    "client_ms": 38981,
+    "source": "author",
+    "reason": "changed_committed_fact"
+  }
+]
