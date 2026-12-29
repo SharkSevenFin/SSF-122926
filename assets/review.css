@@ -1,0 +1,41 @@
+.mast .focus-intro{min-width:0;max-width:92%}
+.mast .focus-intro p{max-width:40em;font-size:clamp(16px,1.22vw,20px);line-height:1.6;color:#353639;margin-top:16px;text-wrap:pretty}
+.index .mast .wrap{height:auto;min-height:clamp(312px,25vw,480px)}
+.focus-intro{padding:38px 0}
+.chapter>details[open]>.group{width:100%;margin:24px auto}
+.chapter details .photo{margin:18px auto}
+.chapter details .photo img{width:100%;height:auto}
+.dialog-map{width:min(100%,var(--read));margin:28px auto;text-align:center;padding:24px;background:#f6f6f7;border-radius:12px;font-size:16px}
+.dialog-map>div+div:before{display:block;content:'↓';color:#67676b;line-height:1.7}
+.dialog-map>.branches{display:grid;grid-template-columns:1fr 1fr;gap:12px;line-height:1.55}
+.dialog-map>.branches:before{grid-column:1/-1;content:'↙　　　　↘'}
+.branches strong{font-weight:600}
+.chapter details .group .photo{margin:0}
+.chapter .procedure{margin:26px auto;width:min(100%,var(--read));display:grid;grid-template-columns:8em 1fr;gap:16px 24px;line-height:1.65}
+.procedure dt{font-weight:600}
+.procedure dd{margin:0;color:#3b3b40}
+.pair .jump a{white-space:nowrap}
+.chapter details summary{gap:10px}
+.chapter details summary svg{flex-shrink:0;width:19px;height:19px}
+.chapter details p,.chapter td,.chapter th{overflow-wrap:anywhere}
+.chapter details table{width:100%}
+.chapter .tech-copy{margin:14px auto}
+@media(max-width:760px){
+ .index .mast .wrap{min-height:280px}
+ .mast .focus-intro{max-width:100%}
+ .mast .focus-intro p{font-size:15px;max-width:34em;margin-top:12px}
+ .index .mast .motion{position:absolute;right:5%;top:calc(var(--head) + 60px);margin:0}
+ .focus-intro{padding:26px 0}
+ .chapter .procedure{grid-template-columns:1fr;gap:4px}
+ .procedure dt:not(:first-child){margin-top:12px}
+ .dialog-map{font-size:15px;padding:18px 10px}
+ .pair .jump:has(.play-link){display:flex;flex-wrap:wrap;column-gap:15px}
+ .chapter details table{font-size:13px}
+}
+
+.device .shot video{display:block;width:auto;max-height:65vh;max-width:100%;margin:auto}
+.device .switch{flex-wrap:wrap}
+.pair .jump:has(.play-link){display:flex;column-gap:clamp(12px,1.15vw,20px)}
+@media(max-width:1250px){.pair .jump:has(.play-link) a.play-link:nth-child(2){margin-right:10%}}
+@media(max-width:510px){.pair .jump:has(.play-link){column-gap:13px}.pair .jump:has(.play-link) a.play-link:nth-child(2){margin-right:0}}
+@media(max-width:370px){.pair .jump{font-size:13px}.device .switch{gap:16px}}

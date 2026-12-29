@@ -70,7 +70,7 @@ if(tabs.length) {
   let pending = false
   function sync() {
     pending = false
-    const active = chapters.findLastIndex(c => c.getBoundingClientRect().top <= 114)
+    const active = chapters.findLastIndex(c => c.getBoundingClientRect().top <= $('.tabs').getBoundingClientRect().bottom+24)
     tabs.forEach((tab,i) => {
       if(i===active){
         if(!tab.hasAttribute('aria-current')){
@@ -215,7 +215,7 @@ if(lab){
   rows.forEach((row,i)=>row.hidden=answers[i].hidden=!visible.includes(i))
   replay.disabled=step.disabled=!n
   replay.textContent=timer?'暂停回放':shown<n?'继续回放':'回放记录'
-  count.textContent=n?'已显示 '+shown+' / '+n+' 条记录 · 输出上限 40 token':'请选择至少一个模型'
+  count.textContent=n?'已显示 '+shown+' / '+n+' 条记录 · 输出上限 40 Token':'请选择至少一个模型'
  }
  function advance(){
    shown=shown>=selected().length?1:shown+1
@@ -245,6 +245,7 @@ for(const button of all('[data-audio]')){
  button.onclick=()=>{
    if(sound)sound.pause()
    all('[data-audio]').forEach(b=>b.classList.remove('playing'))
+   all('video[controls]').forEach(v=>v.pause())
    sound=new Audio('assets/'+button.dataset.audio+'.wav')
    const status=$('.listen span'), name=button.textContent.trim()
    sound.onplaying=()=>{button.classList.add('playing');status.textContent='正在播放'+name}
@@ -253,6 +254,11 @@ for(const button of all('[data-audio]')){
  }
 }
 for(const v of all('video[controls]')){
- v.onplay=()=>all('video[controls]').forEach(o=>{if(o!==v)o.pause()})
+ v.onplay=()=>{stopSample();all('video[controls]').forEach(o=>{if(o!==v)o.pause()})}
 }
 
+
+function stopSample(){
+ if(sound&&!sound.paused){sound.pause();all('[data-audio]').forEach(b=>b.classList.remove('playing'));document.querySelector('.listen span').textContent='试听已暂停'}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSample()})

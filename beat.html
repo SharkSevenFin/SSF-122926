@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>孙昱琦的作品集</title>
-  <meta name="description" content="《顶飞交响曲》是一款融合三车道动作与音乐节奏的单机游戏。玩家通过换道、击打及长按完成谱面挑战，在节奏变化中获得不同层级的视听反馈。游戏目前已完成 5.2 版本，包含三个章节、8 首曲目及 16 张谱面，支持 PC 与移动端游玩。">
+  <title>顶飞交响曲 · 孙昱琦</title>
+  <meta name="description" content="《顶飞交响曲》5.2 版提供两种试玩入口，展示标题动画、烟花特效、节奏反馈、加载优化和 Beat_skill。">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="referrer" content="no-referrer">
   <link rel="icon" type="image/png" href="assets/fish.png">
@@ -12,144 +12,107 @@
   <script defer src="assets/site.js"></script>
   <link rel="stylesheet" href="assets/archive/supplement.css">
   <script defer src="assets/archive/reader.js"></script>
-</head>
-<body class="beat">
+  <link rel="stylesheet" href="assets/edition.css">
+  <script defer src="assets/edition.js"></script>
+<link rel="stylesheet" href="assets/review.css"></head>
+<body id="top" class="beat">
 <a class="skip" href="#main">跳到正文</a>
-<header id="top">
+<header class="site-head">
   <div class="wrap bar">
-    <a class="brand" href="index.html"><img src="assets/fish.png" alt="" width="42" height="42">孙昱琦</a>
+    <a class="brand back-home" href="index.html" aria-label="返回作品集"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg><img src="assets/fish.png" alt="" width="42" height="42">返回作品集</a>
+    <a class="go-up" href="#top">回到顶部 ↑</a>
     <button class="mobile" aria-controls="primary" aria-label="展开导航" aria-expanded="false"><i></i><i></i></button>
-    <nav id="primary" aria-label="网站导航"><a href="index.html">首页</a><a href="beat.html" aria-current="page">顶飞交响曲</a><a href="undefined.html">Undefined</a><a href="hongshan.html">红山文化</a><a href="palace.html">永乐宫</a></nav>
+    <nav id="primary" aria-label="网站导航"><a href="index.html">首页</a><a href="undefined.html">Undefined</a><a href="beat.html" aria-current="page">顶飞交响曲</a><a href="palace.html">永乐宫</a><a href="hongshan.html">红山文化</a></nav>
   </div>
 </header>
 <main id="main">
 <div class="wrap intro">
- <div><h1>顶飞交响曲</h1><div class="status">已完成<a class="try" href="https://sharksevenfin.github.io/smash-beat/" target="_blank" rel="noopener noreferrer">立即试玩 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div>
- <p>《顶飞交响曲》是一款融合三车道动作与音乐节奏的单机游戏。玩家通过换道、击打及长按完成谱面挑战，在节奏变化中获得不同层级的视听反馈。游戏目前已完成 5.2 版本，包含三个章节、8 首曲目及 16 张谱面，支持 PC 与移动端游玩。</p></div>
- <div class="wrap feature"><figure class="photo wide"><button type="button" class="zoom" aria-label="放大图片，《顶飞交响曲》原作品集首页。"><img src="assets/beat-original-portfolio-cover.webp" width="6736" height="2380" alt="《顶飞交响曲》原作品集首页。" fetchpriority="high"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><figcaption>《顶飞交响曲》原作品集首页。</figcaption></figure></div>
- <nav aria-label="本页目录" class="tabs"><div><a href="#charts">谱面</a><a href="#feedback">命中反馈</a><a href="#fireworks">烟花与动画</a><a href="#audio">音效</a><a href="#devices">多端适配</a><a href="#performance">加载与性能</a><a href="#workflow">协作流程</a></div></nav>
- <article class="wrap"><section class="chapter" id="charts">
-<h2>谱面制作与自动化校验</h2>
-<p>项目将音频播放时间作为谱面判定的统一时间基准，并根据曲目的节拍结构与重音分布设计不同难度下的动作组合。谱面数据通过目标时间、轨道、类型、长按起止与强调级别进行统一管理，使新增曲目能够复用判定与反馈逻辑。</p>
-<p>在谱面迭代过程中，保留原有节奏目标的同时调整障碍位置，自动校验长按冲突、密集换道及通路可达性。16 张谱面的障碍数量由 151 增至 181 个，原有 4,457 个击飞目标（其中 111 个长音）保持不变。</p><figure class="scheme lanes"><svg viewBox="0 0 760 294" role="img" aria-label="普通拍与下一个重音都在中道，新增障碍位于左道。">
- <g fill="currentColor" font-size="23"><path d="M78 73H725M78 143H725M78 213H725" stroke="#c7c7cb"/>
- <text x="12" y="80">左道</text><text x="12" y="150">中道</text><text x="12" y="220">右道</text>
- <text x="155.3563845521764" y="40" text-anchor="middle">新增障碍</text>
- <text x="128.0" y="120">普通拍</text><text x="468.29120391304616" y="120" text-anchor="end">重音</text>
- <path d="M105.0 143H487.29120391304616" stroke="#196052" stroke-width="4"/><circle cx="105.0" cy="143" r="12" fill="#196052"/>
- <path d="M487.29120391304616 126l17 17-17 17-17-17z" fill="#196052"/>
- <rect x="142.3563845521764" y="60" width="26" height="26" fill="#a2502c"/><path d="M105.0 158V251" stroke="#b1b2b7" stroke-dasharray="4 5"/><text x="105.0" y="274" text-anchor="end">58.079</text><path d="M155.3563845521764 88V251" stroke="#b1b2b7" stroke-dasharray="4 5"/><text x="155.3563845521764" y="274" text-anchor="start">58.250</text><path d="M487.29120391304616 158V251" stroke="#b1b2b7" stroke-dasharray="4 5"/><text x="487.29120391304616" y="274" text-anchor="middle">59.379</text><text x="727" y="274" text-anchor="end">秒</text></g></svg>
- <figcaption>厨房第一首普通谱面。左道障碍比中道普通拍晚 171 毫秒，玩家可以留在中道接下一个重音。</figcaption></figure>
- <details><summary>chart_kitchen_1.json · 长音与图中三个目标的字段<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><pre><code>{&quot;b&quot;: 4.067443, &quot;lane&quot;: 1, &quot;type&quot;: &quot;hold&quot;, &quot;len&quot;: 1.5, &quot;a&quot;: &quot;youtiao&quot;}
-{&quot;b&quot;: 89.054037, &quot;lane&quot;: 1, &quot;type&quot;: &quot;tap&quot;, &quot;a&quot;: &quot;baozi&quot;}
-{&quot;b&quot;: 89.31666667, &quot;lane&quot;: 0, &quot;type&quot;: &quot;dodge&quot;}
-{&quot;b&quot;: 91.047846, &quot;lane&quot;: 1, &quot;type&quot;: &quot;accent&quot;, &quot;a&quot;: &quot;xigua&quot;}</code></pre></details>
- <p>谱面用 b 记录拍位，lane 表示车道，type 区分普通拍、重音、长音与障碍。长音终点由起始拍位与 len 确定。校验脚本要求新增障碍与相邻击打或长音释放至少间隔 140 毫秒，并避开最短换道路径。</p>
- <details><summary>obstacle-breath.mjs · 位置校验与实际结果<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><pre><code>const obstacles = notes.filter(n =&gt; n.type === &#x27;dodge&#x27;), time = n =&gt; chart.offset + n.b * 60 / chart.bpm;
-const tail = n =&gt; n.type === &#x27;hold&#x27; ? n.tickTimes?.at(-1) ?? time({ b: n.b + n.len }) : time(n);
-assert.equal(hash(heads), expected.hittableHash, `${file}: changed hittable content/order`);
-
-for (const d of expected.added) {
-  const t = time(d), nextIndex = heads.findIndex(n =&gt; time(n) &gt; t), previous = heads[nextIndex - 1], next = heads[nextIndex];
-  assert(previous &amp;&amp; next &amp;&amp; t &gt;= 12 &amp;&amp; t &lt;= tail(heads.at(-1)) - 2, `${file}: outside comfortable play window`);
-  assert(t - tail(previous) &gt;= .14 - 1e-7 &amp;&amp; time(next) - t &gt;= .14 - 1e-7, `${file}: occupies a hit/release window`);
-  assert(d.lane &lt; Math.min(previous.lane, next.lane) || d.lane &gt; Math.max(previous.lane, next.lane),
-    `${file}: obstructs the shortest route including intermediate lanes`);
-  for (const n of heads.filter(n =&gt; n.lane === d.lane)) {
-    assert(Math.abs(time(n) - t) &gt;= .65 - 1e-7, `${file}: close to same-lane hit`);
-    if (n.type === &#x27;hold&#x27;) assert(t &lt; time(n) - .2 || t &gt; tail(n) + .4, `${file}: blocks sustain/release`);
-  }
-  …
-}
-
-assert.deepEqual(totals, { charts: 16, hittables: 4457, holds: 111, before: 151, added: 30 });
-
-PASS: 16 charts; 4457 hittables/111 sustains unchanged; 151 + 30 hazards, exact reviewed additions and clear hit/travel/release corridors.</code></pre></details>
+ <div><h1>顶飞交响曲</h1><div class="status">已完成<a class="deep" href="#tech">查看技术实现 ↓</a></div><div class="play-choices" role="group" aria-label="选择试玩平台"><a class="try" href="https://sharksevenfin.github.io/smash-beat/" target="_blank" rel="noopener noreferrer">前往 GitHub 试玩<span aria-hidden="true"> ↗</span></a><a class="try" href="https://zaohua.qq.com/play/01a2bd97-f9d0-78af-8b9c-e58d3278b90e" target="_blank" rel="noopener noreferrer">前往造化工坊试玩<span aria-hidden="true"> ↗</span></a></div></div>
+ <p>使用 Three.js，包含 3 个章节、8 首曲目和 16 张谱面，支持电脑和手机</p></div>
+ <div class="wrap feature"><figure class="photo wide"><button type="button" class="zoom" aria-label="放大《顶飞交响曲》封面"><img src="assets/beat-original-portfolio-cover.webp" width="6736" height="2380" alt="《顶飞交响曲》游戏封面" fetchpriority="high"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"></path></svg></button></figure></div>
+ <nav aria-label="本页目录" class="tabs" id="tech"><div><a href="#animation">标题动画</a><a href="#fireworks">烟花特效</a><a href="#feedback">命中反馈</a><a href="#performance">性能优化</a><a href="#devices">多端适配</a><a href="#audio">音效</a><a href="#charts">谱面</a><a href="#workflow">Beat_skill</a></div></nav>
+ <article class="wrap"><section class="chapter" id="animation"><h2>奶蛙厨房标题动画</h2>
+<p>保持标题画面有轻微的起伏，又不让所有物体一起跳动。奶蛙上下浮动时身体同步挤压和拉伸，猫和食物错开起落时间，背景保持稳定。</p><div class="gallery live" data-start="2"><div class="switch" role="group" aria-label="查看奶蛙厨房制作阶段"><button type="button" aria-pressed="false">原画</button><button type="button" aria-pressed="false">分层图集</button><button type="button" aria-pressed="true">标题动画</button></div><div class="shot"><figure class="photo "><button type="button" class="zoom" aria-label="放大图片，分层工程的参考原画，原始画布为 3840 × 1536。"><img src="assets/drawing.webp" width="1650" height="660" alt="分层工程的参考原画，原始画布为 3840 × 1536。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"></path></svg></button><figcaption>分层工程的参考原画，原始画布为 3840 × 1536。</figcaption></figure></div><div class="shot"><figure class="photo "><button type="button" class="zoom" aria-label="放大图片，轻量运行版的纹理图集。奶蛙、猫、食物和蒸笼分别保留轮廓。"><img src="assets/sprites.webp" width="1150" height="1150" alt="轻量运行版的纹理图集。奶蛙、猫、食物和蒸笼分别保留轮廓。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"></path></svg></button><figcaption>分层图集。奶蛙、猫、食物和蒸笼可分别调整。</figcaption></figure></div><div class="shot"><figure class="film"><video controls playsinline muted loop preload="none" width="1500" height="600" aria-label="游戏使用的桌面端背景视频。粉调成片，1920 × 768，30 fps。" poster="assets/beatcover.webp" src="assets/kitchen.mp4"></video><figcaption>接入游戏的桌面端循环背景，1920 × 768，30 fps。</figcaption></figure></div></div>
+<h3>动态素材制作 Skill</h3><p>敲定画面中的运动层次和节奏，AI 辅助处理分层素材、制作模型与动画，并检查导出文件。最终把适合复用的文件规范和检查步骤整理进 Beat_skill。</p><dl class="procedure"><dt>原画与分层</dt><dd>在 3840 × 1536 的原画上确定独立运动的部位，保留 PSD，拆出 28 层 PNG。移动前景，检查后方露出的区域和轮廓缺口。</dd><dt>模型与动作</dt><dd>为了适配 Cubism 5.0 FREE，每个网格最多关联两个参数。奶蛙的上下浮动与挤压共用一个参数，浮动范围为 ±70 像素。模型共 28 个网格、16 个参数。</dd><dt>循环检查</dt><dd>8 秒循环共 240 帧。导出后检查 16 帧总览，再按原尺寸抽查起跳和落地。重新打开动画工程，核对首尾衔接与模型引用。</dd><dt>导出与接入</dt><dd>游戏播放预先导出的 MP4。电脑端使用 1920 × 768，移动端使用 1280 × 512，保留模型和动画工程供后续修改。</dd></dl><details><summary>Live2D 工程与视频核验<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"></path></svg></summary><table class=""><caption>2026 年 11 月 2 日粉调版交付包。模型和动画均通过 Cubism 原生保存与重新打开检查。</caption><thead><tr><th scope="col">文件</th><th scope="col">实际内容</th></tr></thead><tbody>
+<tr><th scope="row">MilkFrogKitchen.source.psd</th><td>分层原画，另存 28 层 PNG。</td></tr>
+<tr><th scope="row">MilkFrogKitchen.cmo3</th><td>可编辑模型，28 个网格、16 个参数。</td></tr>
+<tr><th scope="row">MilkFrogKitchen.loop.can3</th><td>交付版动画的 16 条曲线共 3,856 个关键点，与运行版动作按原生精度核对一致。</td></tr>
+<tr><th scope="row">milk-frog-kitchen-pink</th><td>电脑端和移动端的循环背景，均为 8 秒、30 fps。</td></tr></tbody></table><p>两份 MP4 的 SHA-256 与游戏内对应文件一致。模型和动画的数据取自交付验收记录 final-native-roundtrip.json。</p></details>
 </section>
-<section class="chapter" id="feedback">
-<h2>数值驱动的视听反馈系统</h2>
-
-<p>不同类型的节奏目标对应不同强度的局部停顿、镜头回弹与特效。为避免连续节拍中的演出影响后续判定，命中停顿仅作用于角色和被击物体，音频与谱面时间保持连续。</p>
-<p>连击、命中等级和结算评级进一步驱动粒子效果、命中音效、金币反馈、数字增长及语音演出，使奖励强度与玩家的操作表现保持对应。</p><table class="measure fx-values"><caption>config.js 中的 FEEDBACK 配置。震动和回弹为强度系数。</caption><thead><tr><th scope="col">命中类型</th><th scope="col">局部停顿</th><th scope="col">震动</th><th scope="col">回弹</th><th scope="col">粒子数</th></tr></thead><tbody>
-<tr><th scope="row">普通拍</th><td>45 ms</td><td>0.14</td><td>0.10</td><td>10</td></tr>
-<tr><th scope="row">重音</th><td>110 ms</td><td>0.78</td><td>0.34</td><td>22</td></tr>
-<tr><th scope="row">高潮</th><td>145 ms</td><td>1.35</td><td>0.42</td><td>22</td></tr>
-<tr><th scope="row">长音持续节点</th><td>0 ms</td><td>0.08</td><td>0.03</td><td>4</td></tr></tbody></table><details><summary>config.js 与 game.js · 命中反馈<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><pre><code>tap:       { shake: 0.14, kick: 0.10, particles: 10, hitstop: 0.045, vibrate: 14, flashObj: 0.06 },
-accent:    { shake: 0.78, kick: 0.34, particles: 22, hitstop: 0.11, vibrate: [26, 20, 40], flash: 0.16, fovPunch: 5.2, flashObj: 0.09 },
-climax:    { shake: 1.35, kick: 0.42, particles: 22, hitstop: 0.145, vibrate: [30, 20, 45], fovPunch: 8.0, flashObj: 0.1 },
-holdTick:  { shake: 0.08, kick: 0.03, particles: 4,  hitstop: 0.0,   vibrate: 6 },
-
-const heavy = n.type === &#x27;accent&#x27; &amp;&amp; !weak;
-const climax = tier === &#x27;perfect&#x27; &amp;&amp; heavy &amp;&amp; this.climaxBeats.has(n.b) &amp;&amp; this.songTime - this.lastClimaxAt &gt;= 2.4;
-if (climax) this.lastClimaxAt = this.songTime;
-const fb = climax ? FEEDBACK.climax : n.type === &#x27;accent&#x27; ? (weak ? FEEDBACK.accentWeak : FEEDBACK.accent) : FEEDBACK.tap;
-const pos = this.posOf(n);
-this.audio.playHit(n, { when: this.audio.ctxTimeOf(n.t), kind: n.type, golden: n.golden, weak, climax, tier });
-const dist = this.world.launch(n.vis.body, { heavy, distance: this.mods.distance, hitstop: fb.hitstop });</code></pre></details>
-<p>重击命中预设的高潮拍位，判定为 Perfect，且距上次高潮至少 2.4 秒，才会使用高潮配置。</p>
-<figure class="film"><video controls playsinline muted  preload="none" width="1280" height="720" aria-label="厨房章节实机结算。评级落下后，分数逐步增长。片段已静音。" poster="assets/grading.jpg" src="assets/grading.mp4"></video><figcaption>厨房章节实机结算。评级落下后，分数逐步增长。片段已静音。</figcaption></figure>
-<p>常规动效下，厨房章节的评级落地与结算语音在 450 毫秒处同步触发。每项数字按各自的起始时间，用 760 毫秒递增至最终值。</p>
-<details><summary>results-view.js · 计数与语音时序<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><pre><code>const k = reduced() ? 1 : Math.min(1, Math.max(0, (now - start - +node.dataset.countAt) / 760));
-node.textContent = format(+node.dataset.count * (1 - (1 - k) ** 3), +node.dataset.digits);
-if (k &lt; 1) done = false;
-
-if (r.audio &amp;&amp; r.chapterId === &#x27;kitchen&#x27;) this.later(calm ? 0 : 450, () =&gt; {
-  if (interactiveScreen()) void this.receipt.play(r.audio, r.stageIndex, rank);
-});</code></pre></details>
-</section>
-<section class="chapter" id="fireworks">
-<h2>烟花特效与动态资产迭代</h2>
-
-<p>烟花特效经历了平面贴图、空间化效果及游戏场景内整合等阶段。独立预览中表现良好的特效，在连续命中时可能遮挡下一批节奏目标。因此，在实际游玩镜头中调整烟花尺度、空间分布和消散速度，将主要爆炸效果集中在命中时刻，缩短残留烟雾的持续时间。</p><div class="gallery " data-start="2"><div class="switch" role="group" aria-label="选择烟花演示"><button type="button" aria-pressed="false">混合贴图</button><button type="button" aria-pressed="false">空间样片</button><button type="button" aria-pressed="true">实际镜头</button></div><div class="shot"><figure class="film"><video controls playsinline muted loop preload="none" width="960" height="600" aria-label="早期混合贴图样片。烟尾与焰头在三套场景中试色。" poster="assets/hybrid.jpg" src="assets/hybrid.mp4"></video><figcaption>早期混合贴图样片。烟尾与焰头在三套场景中试色。</figcaption></figure></div><div class="shot"><figure class="film"><video controls playsinline muted loop preload="none" width="960" height="600" aria-label="Blender 第五版固定机位样片。烟团向外展开后仍会在空中停留。" poster="assets/spatial.jpg" src="assets/spatial.mp4"></video><figcaption>Blender 第五版固定机位样片。烟团向外展开后仍会在空中停留。</figcaption></figure></div><div class="shot"><figure class="film"><video controls playsinline muted loop preload="none" width="960" height="600" aria-label="第六版游戏内预览。爆点之后烟雾快速消散，亮点稍晚消失。" poster="assets/burst.jpg" src="assets/burst.mp4"></video><figcaption>第六版游戏内预览。爆点之后烟雾快速消散，亮点稍晚消失。</figcaption></figure></div></div>
-<p>保留爆炸起始动作后，天空烟花用 0.20 秒淡出烟雾，地面喷花用 0.18 秒。亮点与烟雾分别控制。</p>
-<details><summary>native-fireworks.js · 烟雾密度与消散<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><pre><code>const smokeStart=e.opening+(this.kind===&#x27;sky&#x27;?.02:.04),smokeDuration=this.kind===&#x27;sky&#x27;?.20:.18;
+<section class="chapter" id="fireworks"><h2>烟花特效</h2>
+<p>制作时遇到的问题：单独看第五版烟花时，向外扩散的烟团很有层次。<br>放进游戏里连续触发，上一团烟还没散开，下一拍的目标已经出现。</p><div class="gallery " data-start="2"><div class="switch" role="group" aria-label="选择烟花演示"><button type="button" aria-pressed="false">混合贴图</button><button type="button" aria-pressed="false">空间样片</button><button type="button" aria-pressed="true">实际镜头</button></div><div class="shot"><figure class="film"><video controls playsinline muted loop preload="none" width="960" height="600" aria-label="早期混合贴图样片。烟尾与焰头在三套场景中试色。" poster="assets/hybrid.jpg" src="assets/hybrid.mp4"></video><figcaption>尝试不同颜色的烟尾和焰头，观察它们在不同场景中的表现。</figcaption></figure></div><div class="shot"><figure class="film"><video controls playsinline muted loop preload="none" width="960" height="600" aria-label="Blender 第五版固定机位样片。烟团向外展开后仍会在空中停留。" poster="assets/spatial.jpg" src="assets/spatial.mp4"></video><figcaption>增加烟花爆炸时的空间层次。烟团向外扩散后，仍然会在空中停留较长时间。</figcaption></figure></div><div class="shot"><figure class="film"><video controls playsinline muted loop preload="none" width="960" height="600" aria-label="第六版游戏内预览。爆点之后烟雾快速消散，亮点稍晚消失。" poster="assets/burst.jpg" src="assets/burst.mp4"></video><figcaption>保留命中瞬间的爆炸动作，让烟雾更快消散，同时让部分亮点在画面中多停留一会儿。</figcaption></figure></div></div>
+<p>于是单独做了blender特效反向复刻。第六版保留命中瞬间的爆炸和部分亮点，把天空烟花、地面喷花的烟雾淡出时间分别调至 0.20 秒和 0.18 秒。</p><details><summary>native-fireworks.js · 烟雾密度与消散<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"></path></svg></summary><pre><code>const smokeStart=e.opening+(this.kind==='sky'?.02:.04),smokeDuration=this.kind==='sky'?.20:.18;
 const smokeFade=1-THREE.MathUtils.smoothstep(age,smokeStart,smokeStart+smokeDuration);
 this.uniforms.uDensity.value=THREE.MathUtils.lerp(e.density[a],e.density[b],t)*smokeFade;
 this.volume.visible=this.uniforms.uDensity.value*fade&gt;.002;
 if(this.corona)this.corona.visible=age&lt;1.45;</code></pre></details>
-<p>角色动画、Live2D 背景和场景特效采用独立资产预览与引擎内整合相结合的制作流程，根据实际镜头、演出节奏和屏幕比例调整最终效果。</p>
-<h3>奶蛙厨房的标题动画</h3>
-<p>原画拆分为 28 层。奶蛙的浮动和挤压共用参数，猫与食物错开起跳和落地时间。8 秒循环共 240 帧，游戏标题页播放按设备尺寸导出的 MP4。</p>
-<div class="gallery live" data-start="2"><div class="switch" role="group" aria-label="查看奶蛙厨房制作阶段"><button type="button" aria-pressed="false">原画</button><button type="button" aria-pressed="false">分层图集</button><button type="button" aria-pressed="true">标题动画</button></div><div class="shot"><figure class="photo "><button type="button" class="zoom" aria-label="放大图片，分层工程的参考原画，原始画布为 3840 × 1536。"><img src="assets/drawing.webp" width="1650" height="660" alt="分层工程的参考原画，原始画布为 3840 × 1536。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><figcaption>分层工程的参考原画，原始画布为 3840 × 1536。</figcaption></figure></div><div class="shot"><figure class="photo "><button type="button" class="zoom" aria-label="放大图片，轻量运行版的纹理图集。奶蛙、猫、食物和蒸笼分别保留轮廓。"><img src="assets/sprites.webp" width="1150" height="1150" alt="轻量运行版的纹理图集。奶蛙、猫、食物和蒸笼分别保留轮廓。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><figcaption>轻量运行版的纹理图集。奶蛙、猫、食物和蒸笼分别保留轮廓。</figcaption></figure></div><div class="shot"><figure class="film"><video controls playsinline muted loop preload="none" width="1500" height="600" aria-label="游戏使用的桌面端背景视频。粉调成片，1920 × 768，30 fps。" poster="assets/beatcover.webp" src="assets/kitchen.mp4"></video><figcaption>游戏使用的桌面端背景视频。粉调成片，1920 × 768，30 fps。</figcaption></figure></div></div>
-<details><summary>Live2D 工程与视频核验<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><table class=""><caption>依据 final-native-roundtrip.json 及游戏集成记录。</caption><thead><tr><th scope="col">文件</th><th scope="col">实际内容</th></tr></thead><tbody>
-<tr><th scope="row">MilkFrogKitchen.source.psd</th><td>分层原画，另存 28 层 PNG。</td></tr>
-<tr><th scope="row">MilkFrogKitchen.cmo3</th><td>可编辑模型，28 个网格、16 个参数。</td></tr>
-<tr><th scope="row">MilkFrogKitchen.loop.can3</th><td>可编辑动画，3,856 个关键点与运行版动作核对一致。</td></tr>
-<tr><th scope="row">milk-frog-kitchen-pink</th><td>桌面 1920 × 768，移动 1280 × 512。两份 MP4 与游戏内文件的哈希一致。</td></tr></tbody></table></details>
-<p>按钮按下时沿触点压缩，松开后回弹。加载录屏保留了标题出现和点击进入的过程。</p>
-<details><summary>v5-motion.css · 按下与回弹<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><pre><code>:is(.btn, .btn-round, .chapter-tabs button, #difficulty-switch button, .settings-tabs button, .keybind-button):active:not(:disabled) {
+</section><section class="chapter" id="feedback"><h2>命中反馈</h2>
+<p>普通拍停 45 ms，重音停 110 ms，音乐和后续判定继续按原时间推进。</p><figure class="film"><video controls playsinline preload="none" width="1280" height="720" poster="assets/hits.webp" src="assets/hits.mp4" aria-label="厨房章节连续击打实录，截自 PC 版游玩过程。可观察目标飞出、粒子消散和下一拍的间隔。"></video><figcaption>厨房章节连续击打实录，截自 PC 版游玩过程。可观察目标飞出、粒子消散和下一拍的间隔。</figcaption></figure><p>高潮重击只在指定节拍触发，要求重击判定为 Perfect，且距上次触发至少 2.4 秒。这样能把最强的震动留给音乐的重拍。</p><table class="measure fx-values"><caption>5.2 版反馈配置。震动与回弹为程序中的强度系数。</caption><thead><tr><th scope="col">命中类型</th><th scope="col">局部停顿</th><th scope="col">震动强度</th><th scope="col">回弹强度</th><th scope="col">粒子数</th></tr></thead><tbody>
+<tr><th scope="row">普通拍</th><td>45 ms</td><td>0.14</td><td>0.10</td><td>10</td></tr>
+<tr><th scope="row">重音</th><td>110 ms</td><td>0.78</td><td>0.34</td><td>22</td></tr>
+<tr><th scope="row">高潮</th><td>145 ms</td><td>1.35</td><td>0.42</td><td>22</td></tr>
+<tr><th scope="row">按住长音期间</th><td>0 ms</td><td>0.08</td><td>0.03</td><td>4</td></tr></tbody></table><details><summary>config.js 与 game.js · 命中反馈<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"></path></svg></summary><pre><code>tap:       { shake: 0.14, kick: 0.10, particles: 10, hitstop: 0.045, vibrate: 14, flashObj: 0.06 },
+accent:    { shake: 0.78, kick: 0.34, particles: 22, hitstop: 0.11, vibrate: [26, 20, 40], flash: 0.16, fovPunch: 5.2, flashObj: 0.09 },
+climax:    { shake: 1.35, kick: 0.42, particles: 22, hitstop: 0.145, vibrate: [30, 20, 45], fovPunch: 8.0, flashObj: 0.1 },
+holdTick:  { shake: 0.08, kick: 0.03, particles: 4,  hitstop: 0.0,   vibrate: 6 },
+
+const heavy = n.type === 'accent' &amp;&amp; !weak;
+const climax = tier === 'perfect' &amp;&amp; heavy &amp;&amp; this.climaxBeats.has(n.b) &amp;&amp; this.songTime - this.lastClimaxAt &gt;= 2.4;
+if (climax) this.lastClimaxAt = this.songTime;
+const fb = climax ? FEEDBACK.climax : n.type === 'accent' ? (weak ? FEEDBACK.accentWeak : FEEDBACK.accent) : FEEDBACK.tap;
+const pos = this.posOf(n);
+this.audio.playHit(n, { when: this.audio.ctxTimeOf(n.t), kind: n.type, golden: n.golden, weak, climax, tier });
+const dist = this.world.launch(n.vis.body, { heavy, distance: this.mods.distance, hitstop: fb.hitstop });</code></pre></details>
+<h3>结算动画</h3><p>厨房章节结算开始 450 ms 后，评级落下并播放语音。各项分数依次滚动，每项用 760 ms 到达最终数值。</p><figure class="film"><video controls playsinline muted preload="none" width="1280" height="720" aria-label="厨房章节实机结算。评级落下后，分数逐步增长。片段已静音。" poster="assets/grading.jpg" src="assets/grading.mp4"></video><figcaption>厨房章节实机结算。评级落下后，分数逐步增长。片段已静音。</figcaption></figure>
+<details><summary>results-view.js · 计数与语音时序<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"></path></svg></summary><pre><code>const k = reduced() ? 1 : Math.min(1, Math.max(0, (now - start - +node.dataset.countAt) / 760));
+node.textContent = format(+node.dataset.count * (1 - (1 - k) ** 3), +node.dataset.digits);
+if (k &lt; 1) done = false;
+
+if (r.audio &amp;&amp; r.chapterId === 'kitchen') this.later(calm ? 0 : 450, () =&gt; {
+  if (interactiveScreen()) void this.receipt.play(r.audio, r.stageIndex, rank);
+});</code></pre></details>
+</section>
+<section class="chapter" id="performance"><h2>游戏加载与性能优化</h2><table class="measure"><caption>2026 年 10 月 27 日的对照测试。在 Edge 里模拟 390 × 844 的触屏，像素比为 3，使用 SwiftShader 软件渲染。</caption><thead><tr><th scope="col">观测项</th><th scope="col">调整前</th><th scope="col">调整后</th></tr></thead><tbody>
+<tr><th scope="row">标题页音频内存（PCM）</th><td>161.33 MB</td><td>39.77 MB</td></tr>
+<tr><th scope="row">每帧重算包围体</th><td>42 次</td><td>0 次</td></tr>
+<tr><th scope="row">每帧绘制的像素数</th><td>1,007,314</td><td>513,785</td></tr></tbody></table><h3>按曲目解码音频</h3><p>旧版进入标题页就会解码大量歌曲。把下载与解码分开，先缓存压缩文件，选曲后再解码，换曲时释放上一首不再使用的声音。</p><details><summary>连续换曲与加载异常测试<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M12 5v14"></path></svg></summary><p>连续三轮按 A、B、A 的顺序切歌。每次回到 A，已解码音频均为 107.76 MB。检查时旧曲主音轨已移除，当前曲目保留四个声部。这组数据只反映受测音频资源。</p><table class="measure evidence"><caption>每次移除旧曲后等 300 毫秒再检查。同一份声音只算一次，单位为 MB。测试使用 Edge 触屏模拟，390 × 844，像素比为 3。</caption><thead><tr><th scope="col">轮次</th><th scope="col">曲目 A</th><th scope="col">曲目 B</th><th scope="col">回到 A</th></tr></thead><tbody><tr><th scope="row">1</th><td>107.76</td><td>95.15</td><td>107.76</td></tr><tr><th scope="row">2</th><td>107.76</td><td>95.15</td><td>107.76</td></tr><tr><th scope="row">3</th><td>107.76</td><td>95.15</td><td>107.76</td></tr></tbody></table><p>A 和 B 在工程里的名字分别是 bgm_stage01_backing 和 bgm_chinese_can_fly。统计包括共用音效，不包括压缩文件或浏览器占用的其他内存。</p><p>另一次测试里，先删掉测试浏览器里缓存的低音声部，再模拟服务器暂时不可用（HTTP 503）。主音轨仍能播放，重新加载后低音也恢复了。三个章节都能正常进入游玩。</p></details><details><summary>assets.js · 释放上一曲的音频缓冲<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"></path></svg></summary><pre><code>export function releaseOtherSongs(current) {
+  const keepStems = new Set(songStemIds(current));
+  for (const [id, spec] of Object.entries(MANIFEST.audio)) {
+    const oldSong = spec.kind === 'bgm' &amp;&amp; id !== current &amp;&amp; id !== 'bgm_menu_loop';
+    const oldStem = id.startsWith('stem_') &amp;&amp; !keepStems.has(id);
+    if (!oldSong &amp;&amp; !oldStem) continue;
+    delete Assets.audio[id];
+    setStatus(id, 'audio', spec, 'cached', spec.path + spec.ext, '压缩音频保留，已释放解码缓存');
+  }
+}</code></pre></details>
+<h3>随节拍跳动的蔬菜</h3><p>厨房赛道两侧的 360 个蔬菜模型分成 21 组。旧版逐帧重算每组的包围盒和包围球，共 42 次。把跳跃和摆动的最大范围提前算进去，赛道宽度变化时才更新。</p><details><summary>查看蔬菜活动范围的计算代码 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"></path></svg></summary><pre><code>bounds.union(box.copy(mesh.geometry.boundingBox).applyMatrix4(matrix));
+}
+bounds.max.y+=.14*.7*1.4/sourceScale;
+// Allow for the Float32 instance matrix rounding performed by WebGL.
+bounds.expandByScalar(.001);
+mesh.boundingBox=bounds;
+mesh.boundingSphere=bounds.getBoundingSphere(new THREE.Sphere());</code></pre></details>
+<details><summary>查看原始记录和计算方法 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"></path></svg></summary><p>loading-baseline.json 与 loading-optimized.json 中，boot.decodedAudioBytes 分别为 161,332,204 和 39,772,244 字节。</p><p>render-summary.txt 记录的绘制尺寸由 682 × 1477 调整为 487 × 1055。</p></details>
+<h3>启动转场</h3><p>背景、字体和按钮冷启动准备就绪后，气球遮住画面，切入可操作的标题页。</p><figure class="film"><video controls playsinline muted preload="none" width="1280" height="720" aria-label="5.2 启动实录。加载进度、气球遮挡、标题背景与按钮响应。" poster="assets/balloons.jpg" src="assets/balloons.mp4"></video><figcaption>5.2 启动实录。加载进度、气球遮挡、标题背景与按钮响应。</figcaption></figure>
+<details><summary>v5-motion.css · 按下与回弹<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"></path></svg></summary><pre><code>:is(.btn, .btn-round, .chapter-tabs button, #difficulty-switch button, .settings-tabs button, .keybind-button):active:not(:disabled) {
   transform: translateY(4px) scale(.94, .9); transition-duration: .07s; transition-timing-function: ease-out;
   filter: brightness(.96);
 }
 .is-clicked { animation: ui-pop .5s var(--spring) both !important; }</code></pre></details>
-
-</section>
-<section class="chapter" id="audio">
-<h2>分层音频与命中音效</h2>
-
-<p>早期方案尝试通过原曲的音量变化表现命中声部，但重复播放会造成重叠和听感延迟。后续将曲目声部独立加载，使不同目标的击打反馈能够与当前音乐结构对应，同时保留重击原有音色，并在 Perfect 判定时额外触发烟花音效。</p>
-<p>金币音色选择结合当前命中位置的局部和声及均衡分配规则，减少连续重复造成的听觉疲劳。</p>
-<div class="listen"><button type="button" data-audio="hit_soft_125ms"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4 20 12 6 20Z"/></svg> 轻击</button><button type="button" data-audio="hit_heavy_250ms"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4 20 12 6 20Z"/></svg> 重击</button><span role="status">单独试听原始音效</span></div>
-<details><summary>audio.js <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><pre><code>if (heavy) {
-  this.playArcadeHit(note, t, { kind, heavy: true, climax, tier, gain });
-  if (tier === &#x27;perfect&#x27;) this.playFirework(t, { gain: 0.38 * gain });
-  if (golden) this.shimmer(t, this.chordAt(note.b));</code></pre></details>
-<table class="sound"><caption>5.2 音效逻辑测试。</caption><thead><tr><th scope="col">测试脚本</th><th scope="col">检查数量</th><th scope="col">结果</th></tr></thead><tbody>
-<tr><th scope="row">heavy-hit-routing</th><td>384 组</td><td>重击音保留，Perfect 额外触发一次烟花音。</td></tr>
-<tr><th scope="row">coin-hit-pool</th><td>540 次</td><td>音色选择符合均衡分配和避免连续重复的规则。</td></tr></tbody></table>
-</section>
-<section class="chapter" id="devices">
-<h2>多端 UI 与交互适配</h2>
-
-<p>针对不同屏幕比例，PC、移动端横屏与竖屏分别调整赛道、镜头和 UI 布局，使操作提示与结算信息不遮挡核心游戏区域。触控交互采用横滑换道、轻触击打与长按判定，保持与键盘模式共用同一节奏判定逻辑。</p>
-<div class="gallery device" data-start="0"><div class="switch" role="group" aria-label="选择设备画幅"><button type="button" aria-pressed="true">PC</button><button type="button" aria-pressed="false">竖屏</button><button type="button" aria-pressed="false">横屏</button></div><div class="shot"><figure class="photo "><button type="button" class="zoom" aria-label="放大图片，PC · 1440 × 900，命中提示与赛道。"><img src="assets/game.webp" width="1440" height="900" alt="PC · 1440 × 900，命中提示与赛道。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><figcaption>PC · 1440 × 900，命中提示与赛道。</figcaption></figure></div><div class="shot"><figure class="photo "><button type="button" class="zoom" aria-label="放大图片，竖屏 · 390 × 844。"><img src="assets/portrait.webp" width="390" height="844" alt="竖屏 · 390 × 844。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><figcaption>竖屏 · 390 × 844。</figcaption></figure></div><div class="shot"><figure class="photo "><button type="button" class="zoom" aria-label="放大图片，横屏 · 844 × 390。"><img src="assets/landscape.webp" width="844" height="390" alt="横屏 · 844 × 390。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><figcaption>横屏 · 844 × 390。</figcaption></figure></div></div>
-<h3>移动端输入判定</h3><p>移动端在手指按下时记录歌曲时间与当前车道，等待手势识别完成后再执行对应操作。轻触判定使用按下时记录的时间，而非松手时刻，以减少手势识别过程造成的额外判定偏差。</p>
-<table class="gestures"><caption>touch-rhythm.js 的手势识别条件。</caption><thead><tr><th scope="col">手势</th><th scope="col">识别条件</th><th scope="col">处理方式</th></tr></thead><tbody>
+<details><summary>本地启动测试与缓存条件<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h16M12 4v16"></path></svg></summary><p>在同一台电脑上，使用 Edge 浏览器模拟移动端环境，分别记录首次打开游戏和保留缓存后再次打开游戏所需要的加载时间。</p><table class="measure evidence"><caption>每组先用全新的浏览器环境打开游戏，再保留缓存打开一次。五组都在同一台电脑上用 Edge 模拟触屏。</caption><thead><tr><th scope="col">轮次</th><th scope="col">首次 / 秒</th><th scope="col">再次 / 秒</th></tr></thead><tbody><tr><th scope="row">1</th><td>11.75</td><td>8.90</td></tr><tr><th scope="row">2</th><td>11.33</td><td>8.92</td></tr><tr><th scope="row">3</th><td>11.29</td><td>8.80</td></tr><tr><th scope="row">4</th><td>11.29</td><td>8.99</td></tr><tr><th scope="row">5</th><td>11.20</td><td>8.92</td></tr></tbody></table><p>计时取自 __bootLoading 的 startedAt 和 completedAt，只包括加载任务。游戏文件在本机，系统也可能留有缓存。实际在线游玩还要考虑网络速度和转场时间。</p></details></section>
+<section class="chapter" id="devices"><h2>电脑与移动端适配</h2>
+<p>按电脑、手机竖屏和横屏分别调整镜头、赛道宽度和提示位置，让玩家能提前看到后续目标，同时留出触摸区域。</p><div class="gallery device" data-start="0"><div class="switch" role="group" aria-label="选择设备画幅"><button type="button" aria-pressed="true">PC</button><button type="button" aria-pressed="false">竖屏</button><button type="button" aria-pressed="false">横屏</button><button type="button" aria-pressed="false">竖屏实录</button></div><div class="shot"><figure class="photo "><button type="button" class="zoom" aria-label="放大图片，PC · 1440 × 900，命中提示与赛道。"><img src="assets/game.webp" width="1440" height="900" alt="PC · 1440 × 900，命中提示与赛道。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"></path></svg></button><figcaption>PC · 1440 × 900，命中提示与赛道。</figcaption></figure></div><div class="shot"><figure class="photo "><button type="button" class="zoom" aria-label="放大图片，竖屏 · 390 × 844。"><img src="assets/portrait.webp" width="390" height="844" alt="竖屏 · 390 × 844。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"></path></svg></button><figcaption>竖屏 · 390 × 844。</figcaption></figure></div><div class="shot"><figure class="photo "><button type="button" class="zoom" aria-label="放大图片，横屏 · 844 × 390。"><img src="assets/landscape.webp" width="844" height="390" alt="横屏 · 844 × 390。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"></path></svg></button><figcaption>横屏 · 844 × 390。</figcaption></figure></div><div class="shot" hidden><figure class="film"><video controls playsinline preload="none" width="540" height="960" poster="assets/phonehit.webp" src="assets/portrait.mp4" aria-label="竖屏游玩片段，展示提示位置与可见赛道范围。仅作画面参考。"></video><figcaption>竖屏游玩片段，展示提示位置与可见赛道范围。仅作画面参考。</figcaption></figure></div></div>
+<h3>移动端输入判定</h3><p>轻触击打和横滑换道都从按下屏幕开始。如果按下就击打，换道时会误触。如果用松手时间计分，踩准鼓点的轻触又可能被判晚。</p><p>按下时先记录歌曲时间与车道。松手确认轻触后，用记录的时刻判定。横滑达到换道条件时，取消这次击打。</p><div class="gesture-demo" data-gesture>
+<p>试着改变按住的时长，看看游戏会把这次操作当成什么。</p>
+<div class="line-events"><span>按下 · 0 ms</span><span>轻触上限 · 180 ms</span></div>
+<input aria-label="按住时长（毫秒）" type="range" min="0" max="240" step="1" value="120">
+<div class="line-events"><label>按住 <output>120</output> ms</label><strong aria-live="polite"></strong></div>
+<label><input type="checkbox"> 松手前水平滑动 22 px</label>
+<p class="note">演示把按下的瞬间记作 0 毫秒。这里假设没有上下移动、没有取消触摸，也没有碰到长音。</p></div><table class="gestures"><caption>touch-rhythm.js 的手势识别条件。</caption><thead><tr><th scope="col">手势</th><th scope="col">识别条件</th><th scope="col">处理方式</th></tr></thead><tbody>
 <tr><th scope="row">横滑</th><td>横移至少 22 px，且不小于纵移的 1.15 倍。</td><td>按方向换道，取消轻触。</td></tr>
 <tr><th scope="row">长按</th><td>按中长音并持续 75 ms。</td><td>开始持续判定。</td></tr>
-<tr><th scope="row">轻触</th><td>180 ms 内松手，未滑动、未取消，也未触发长音。</td><td>使用按下时的时间和车道。</td></tr></tbody></table>
-<p class="note">Edge 触屏模拟，390 × 844。固定歌曲时钟测试中，横滑没有误触击打，取消输入后没有残留按键，暂停恢复后可以继续长音。</p>
-<details><summary>touch-rhythm.js · 按下记录与手势判定<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><pre><code>export const TOUCH_TAP_LIMIT_MS = 180;
+<tr><th scope="row">轻触</th><td>180 ms 内松手，未滑动、未取消，也未触发长音。</td><td>使用按下时的时间和车道。</td></tr></tbody></table><p>用实际手势识别代码和模拟时钟检查了 12 组边界。普通目标按住 180 ms 松手仍触发轻击，181 ms 不触发。水平滑动达到 22 px 且满足方向要求时，只换道。</p><details><summary>查看 12 组输入边界测试<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h16M12 4v16"></path></svg></summary><table class="measure evidence"><caption>用游戏里的手势识别代码模拟操作。计时器和松手恰好在同一刻时，这组测试先处理计时器。</caption><thead><tr><th scope="col">目标</th><th scope="col">按住（毫秒）</th><th scope="col">横移、纵移（像素）</th><th scope="col">结果</th></tr></thead><tbody><tr><th scope="row">普通</th><td>179</td><td>0, 0</td><td>松手触发</td></tr><tr><th scope="row">普通</th><td>180</td><td>0, 0</td><td>松手触发</td></tr><tr><th scope="row">普通</th><td>181</td><td>0, 0</td><td>未触发</td></tr><tr><th scope="row">长音</th><td>74</td><td>0, 0</td><td>松手触发</td></tr><tr><th scope="row">长音</th><td>75</td><td>0, 0</td><td>定时触发</td></tr><tr><th scope="row">长音</th><td>76</td><td>0, 0</td><td>定时触发</td></tr><tr><th scope="row">普通</th><td>110</td><td>21, 0</td><td>松手触发</td></tr><tr><th scope="row">普通</th><td>110</td><td>22, 0</td><td>仅换道</td></tr><tr><th scope="row">普通</th><td>110</td><td>23, 0</td><td>仅换道</td></tr><tr><th scope="row">普通</th><td>110</td><td>22, 19</td><td>仅换道</td></tr><tr><th scope="row">普通</th><td>110</td><td>22, 20</td><td>松手触发</td></tr><tr><th scope="row">取消</th><td>130</td><td>0, 0</td><td>未触发</td></tr></tbody></table><p>这里检查的是游戏把操作认成了轻触、长按还是换道。能不能打中，还要看按下时离目标节拍有多远。</p></details>
+<details><summary>touch-rhythm.js · 按下记录与手势判定<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"></path></svg></summary><pre><code>export const TOUCH_TAP_LIMIT_MS = 180;
 export const TOUCH_HOLD_START_MS = 75;
 export const TOUCH_SWIPE_PX = 22;
 
@@ -163,46 +126,63 @@ if (!cancelled &amp;&amp; !p.swiped &amp;&amp; !p.fired &amp;&amp; this.now() - 
   p.fired = true;
   this.press(p.snapshot);
 }</code></pre></details>
+<p class="note">触摸与暂停恢复检查使用 Edge 模拟触屏，未测实体手机的触控延迟。</p></section>
+<section class="chapter" id="audio"><h2>命中音效</h2>
+<p>早期尝试过在命中时改变原曲音量，连续击打时听起来有些滞后。现在轻击和重击分别播放对应音效，重击打出 Perfect 时额外触发一次烟花音。</p><div class="listen"><button type="button" data-audio="hit_soft_125ms"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4 20 12 6 20Z"></path></svg> 轻击</button><button type="button" data-audio="hit_heavy_250ms"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4 20 12 6 20Z"></path></svg> 重击</button><span role="status">单独试听原始音效</span></div>
+<p>金币音效按当前和声选择音色，尽量避免连续重复。</p><table class="sound"><caption>5.2 音效逻辑测试。</caption><thead><tr><th scope="col">测试脚本</th><th scope="col">检查数量</th><th scope="col">结果</th></tr></thead><tbody>
+<tr><th scope="row">heavy-hit-routing</th><td>384 组</td><td>重击音保留，Perfect 额外触发一次烟花音。</td></tr>
+<tr><th scope="row">coin-hit-pool</th><td>540 次</td><td>音色选择符合均衡分配和避免连续重复的规则。</td></tr></tbody></table><details><summary>audio.js <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"></path></svg></summary><pre><code>if (heavy) {
+  this.playArcadeHit(note, t, { kind, heavy: true, climax, tier, gain });
+  if (tier === 'perfect') this.playFirework(t, { gain: 0.38 * gain });
+  if (golden) this.shimmer(t, this.chordAt(note.b));</code></pre></details>
 </section>
-<section class="chapter" id="performance">
-<h2>资源加载、性能与转场</h2>
+<section class="chapter" id="charts"><h2>谱面制作与自动检查</h2>
+<p>玩家按住长音时，如果同一车道紧接着出现障碍，就只能提前松手。</p><figure class="scheme lanes"><svg viewBox="0 0 760 294" role="img" aria-label="普通拍与下一个重音都在中道，新增障碍位于左道。">
+ <g fill="currentColor" font-size="23"><path d="M78 73H725M78 143H725M78 213H725" stroke="#c7c7cb"></path>
+ <text x="12" y="80">左道</text><text x="12" y="150">中道</text><text x="12" y="220">右道</text>
+ <text x="155.3563845521764" y="40" text-anchor="middle">新增障碍</text>
+ <text x="128.0" y="120">普通拍</text><text x="468.29120391304616" y="120" text-anchor="end">重音</text>
+ <path d="M105.0 143H487.29120391304616" stroke="#196052" stroke-width="4"></path><circle cx="105.0" cy="143" r="12" fill="#196052"></circle>
+ <path d="M487.29120391304616 126l17 17-17 17-17-17z" fill="#196052"></path>
+ <rect x="142.3563845521764" y="60" width="26" height="26" fill="#a2502c"></rect><path d="M105.0 158V251" stroke="#b1b2b7" stroke-dasharray="4 5"></path><text x="105.0" y="274" text-anchor="end">58.079</text><path d="M155.3563845521764 88V251" stroke="#b1b2b7" stroke-dasharray="4 5"></path><text x="155.3563845521764" y="274" text-anchor="start">58.250</text><path d="M487.29120391304616 158V251" stroke="#b1b2b7" stroke-dasharray="4 5"></path><text x="487.29120391304616" y="274" text-anchor="middle">59.379</text><text x="727" y="274" text-anchor="end">秒</text></g></svg>
+ <figcaption>厨房第一首普通谱面。左道障碍比中道普通拍晚 171 毫秒，玩家可以留在中道接下一个重音。</figcaption></figure>
+ <p>新增障碍要与相邻击打或长音结束点至少错开 140 ms，还要避开必要的换道路线。调整后，16 张谱面都能找到通路。连续换道是否顺手、重音是否合拍，留到试玩时判断。</p><table class="measure"><thead><tr><th>调整内容</th><th>调整前</th><th>调整后</th></tr></thead><tbody><tr><td>击飞目标</td><td>4,457 个</td><td>4,457 个</td></tr><tr><td>长音</td><td>111 个</td><td>111 个</td></tr><tr><td>障碍物</td><td>151 个</td><td>181 个</td></tr></tbody></table><details><summary>看谱面怎样记录长音和障碍 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"></path></svg></summary><pre><code>{"b": 4.067443, "lane": 1, "type": "hold", "len": 1.5, "a": "youtiao"}
+{"b": 89.054037, "lane": 1, "type": "tap", "a": "baozi"}
+{"b": 89.31666667, "lane": 0, "type": "dodge"}
+{"b": 91.047846, "lane": 1, "type": "accent", "a": "xigua"}</code></pre></details>
+ <details><summary>检查障碍位置的代码和结果 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"></path></svg></summary><pre><code>const obstacles = notes.filter(n =&gt; n.type === 'dodge'), time = n =&gt; chart.offset + n.b * 60 / chart.bpm;
+const tail = n =&gt; n.type === 'hold' ? n.tickTimes?.at(-1) ?? time({ b: n.b + n.len }) : time(n);
+assert.equal(hash(heads), expected.hittableHash, `${file}: changed hittable content/order`);
 
-<p>资源管理将文件缓存与音频解码分离。运行资源预先缓存，长音频按照当前曲目解码，换曲时释放上一曲的音频缓冲。加载界面根据实际资源任务完成情况更新进度，在标题页背景、字体、标题及按钮准备就绪后播放气球遮挡转场，转场结束再允许交互。</p><figure class="film"><video controls playsinline muted  preload="none" width="1280" height="720" aria-label="5.2 启动实录。加载进度、气球遮挡、标题背景与按钮响应。" poster="assets/balloons.jpg" src="assets/balloons.mp4"></video><figcaption>5.2 启动实录。加载进度、气球遮挡、标题背景与按钮响应。</figcaption></figure>
-<p>场景渲染中，将 360 个蔬菜实例划分为 21 组网格，预先计算动画覆盖范围的包围体，仅在轨道宽度变化时重建。移动自动画质通过限制像素比减少绘制开销。</p><table class="measure"><caption>2026 年 10 月 27 日专项测试。Edge 触屏模拟，390 × 844，DPR 3，SwiftShader。PCM 仅统计已解码音频缓冲。</caption><thead><tr><th scope="col">观测项</th><th scope="col">调整前</th><th scope="col">调整后</th></tr></thead><tbody>
-<tr><th scope="row">标题页已解码 PCM</th><td>161.33 MB</td><td>39.77 MB</td></tr>
-<tr><th scope="row">每帧包围体重算</th><td>42 次</td><td>0 次</td></tr>
-<tr><th scope="row">触屏绘制像素</th><td>1,007,314</td><td>513,785</td></tr></tbody></table><details><summary>加载与绘制记录<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><p>loading-baseline.json 与 loading-optimized.json 中，boot.decodedAudioBytes 分别为 161,332,204 和 39,772,244 字节。</p><p>render-summary.txt 记录的绘制缓冲为 682 × 1477 与 487 × 1055。每组网格原本逐帧重算两种包围体，21 组共 42 次。</p></details>
-<details><summary>assets.js · 释放上一曲的音频缓冲<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><pre><code>export function releaseOtherSongs(current) {
-  const keepStems = new Set(songStemIds(current));
-  for (const [id, spec] of Object.entries(MANIFEST.audio)) {
-    const oldSong = spec.kind === &#x27;bgm&#x27; &amp;&amp; id !== current &amp;&amp; id !== &#x27;bgm_menu_loop&#x27;;
-    const oldStem = id.startsWith(&#x27;stem_&#x27;) &amp;&amp; !keepStems.has(id);
-    if (!oldSong &amp;&amp; !oldStem) continue;
-    delete Assets.audio[id];
-    setStatus(id, &#x27;audio&#x27;, spec, &#x27;cached&#x27;, spec.path + spec.ext, &#x27;压缩音频保留，已释放解码缓存&#x27;);
+for (const d of expected.added) {
+  const t = time(d), nextIndex = heads.findIndex(n =&gt; time(n) &gt; t), previous = heads[nextIndex - 1], next = heads[nextIndex];
+  assert(previous &amp;&amp; next &amp;&amp; t &gt;= 12 &amp;&amp; t &lt;= tail(heads.at(-1)) - 2, `${file}: outside comfortable play window`);
+  assert(t - tail(previous) &gt;= .14 - 1e-7 &amp;&amp; time(next) - t &gt;= .14 - 1e-7, `${file}: occupies a hit/release window`);
+  assert(d.lane &lt; Math.min(previous.lane, next.lane) || d.lane &gt; Math.max(previous.lane, next.lane),
+    `${file}: obstructs the shortest route including intermediate lanes`);
+  for (const n of heads.filter(n =&gt; n.lane === d.lane)) {
+    assert(Math.abs(time(n) - t) &gt;= .65 - 1e-7, `${file}: close to same-lane hit`);
+    if (n.type === 'hold') assert(t &lt; time(n) - .2 || t &gt; tail(n) + .4, `${file}: blocks sustain/release`);
   }
-}</code></pre></details>
-<details><summary>animated-bounds.js · 缓存动画包围体<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><pre><code>bounds.union(box.copy(mesh.geometry.boundingBox).applyMatrix4(matrix));
+  …
 }
-bounds.max.y+=.14*.7*1.4/sourceScale;
-// Allow for the Float32 instance matrix rounding performed by WebGL.
-bounds.expandByScalar(.001);
-mesh.boundingBox=bounds;
-mesh.boundingSphere=bounds.getBoundingSphere(new THREE.Sphere());</code></pre></details>
+
+assert.deepEqual(totals, { charts: 16, hittables: 4457, holds: 111, before: 151, added: 30 });
+
+PASS: 16 charts; 4457 hittables/111 sustains unchanged; 151 + 30 hazards, exact reviewed additions and clear hit/travel/release corridors.</code></pre></details>
 </section>
-<section class="chapter" id="workflow">
-<h2>AI 协作与可复用生产流程</h2>
-<p>《顶飞交响曲》在迭代过程中使用 Claude、Cursor 与 ChatGPT 等工具和不同模型协作，将游戏需求、资产规格、谱面格式、功能实现和验收结果逐步整合为可复用的 Beat_skill。该技能覆盖音画与技术管线、版本管理和测试流程，可用于后续章节及其他节奏游戏的制作。</p><ol class="pipeline"><li>需求与资产约束</li><li>音频及谱面制作</li><li>动态反馈</li><li>实机整合</li><li>性能与发版验收</li><li>经验沉淀</li></ol><details><summary>Beat_skill · 音画与技术管线节选<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><p>为每首曲子登记原始音频、授权状态、BPM/变化段、第一有效拍、音频裁切/偏移、时长、节拍结构和版本哈希。自动节拍分析只提供候选；对前中后段和切分/停顿逐段试听，记录人工校准依据。</p><p>测试边界：判定窗口两侧、重击/轻击区分、长按开始/维持/结束、多点与重复按键、pointercancel、失焦、暂停/恢复、音频解码失败、延迟突变。录屏观感与自动断言互补；只有自动 Perfect 不能证明手感。</p><p class="note">摘自 references/craft.md 的「音频、谱面、判定」。</p></details>
-</section>
+<section class="chapter" id="workflow"><h2>AI 协作与 Beat_skill</h2>
+<p>将1.0 至 5.2 版中反复用到的素材规范、检查脚本和验收步骤整理成 Beat_skill。制作新内容时，按任务选用相关部分，关卡、节奏和视觉效果要在新场景里重新判断。</p><h3>输入检查</h3><p>先定下轻触和换道的分界，再让 AI 辅助编写手势逻辑和测试。<br>复查时把横向位移固定在 22 px，只把纵向位移从 19 px 改到 20 px。<br>前者换道，后者松手触发轻击，正好覆盖方向比例的临界条件。</p><p><a class="inline" href="#devices">查看手势演示与 12 组输入记录</a></p><h3>制作文件与验收</h3><p>在 <code>references/craft.md</code> 里，动态素材要分开保存原画、分层、模型、动画和运行文件。奶蛙厨房交付时可以对照可编辑工程与游戏里的两份视频。音频制作则保留节拍、声部和裁切记录，切分与停顿逐段试听。</p><details><summary>查看 Beat_skill 中的音频和试玩检查原文 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"></path></svg></summary><p>为每首曲子登记原始音频、授权状态、BPM/变化段、第一有效拍、音频裁切/偏移、时长、节拍结构和版本哈希。自动节拍分析只提供候选；对前中后段和切分/停顿逐段试听，记录人工校准依据。</p><p>测试边界：判定窗口两侧、重击/轻击区分、长按开始/维持/结束、多点与重复按键、pointercancel、失焦、暂停/恢复、音频解码失败、延迟突变。录屏观感与自动断言互补；只有自动 Perfect 不能证明手感。</p><p class="note">摘自 references/craft.md 的「音频、谱面、判定」。</p></details>
+<details><summary>Beat_skill 收录的其他制作与检查项<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M12 5v14"></path></svg></summary><table class="measure"><thead><tr><th>制作内容</th><th>可以重复使用的部分</th></tr></thead><tbody><tr><td>游戏功能</td><td>需求拆解、操作规则整理、功能检查</td></tr><tr><td>音频制作</td><td>音频文件整理、节拍记录、声音资源管理</td></tr><tr><td>谱面制作</td><td>谱面文件格式、操作冲突检查、通行路线检查</td></tr><tr><td>动态素材</td><td>图层拆分要求、动画参数整理、循环检查、视频导出</td></tr><tr><td>场景特效</td><td>素材尺寸、播放时机、特效持续时间及游戏内检查</td></tr><tr><td>多端适配</td><td>不同屏幕比例下的界面检查和操作测试</td></tr><tr><td>性能优化</td><td>资源加载、音频释放、模型绘制范围及测试记录</td></tr><tr><td>版本管理</td><td>制作文件归档、修改记录和版本验收</td></tr></tbody></table></details></section>
 <section class="chapter premiere"><h2>宣传片</h2><figure class="film"><video controls playsinline preload="none" width="1920" height="1080" poster="assets/archive/smash.webp" src="assets/archive/smash.mp4" aria-label="《顶飞交响曲》宣传片"></video></figure></section>
 <section class="chapter documents">
   <h2>项目文档</h2>
   <div class="shelf">
-    <button type="button" data-book="design" data-length="16" aria-haspopup="dialog" aria-controls="reader"><span>游戏设计</span><span>预览 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></span></button>
-    <button type="button" data-book="review" data-length="9" aria-haspopup="dialog" aria-controls="reader"><span>从 1.0 到 5.2 的迭代复盘</span><span>预览 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></span></button>
+    <button type="button" data-book="design" data-length="16" aria-haspopup="dialog" aria-controls="reader"><span>游戏设计</span><span>预览 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"></path></svg></span></button>
+    <button type="button" data-book="review" data-length="9" aria-haspopup="dialog" aria-controls="reader"><span>从 1.0 到 5.2 的迭代复盘</span><span>预览 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"></path></svg></span></button>
     <h3>详细迭代日志</h3>
-    <button type="button" data-book="log4" data-length="39" aria-haspopup="dialog" aria-controls="reader"><span>4.0 及以前</span><span>预览 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></span></button>
-    <button type="button" data-book="log5" data-length="17" aria-haspopup="dialog" aria-controls="reader"><span>5.0</span><span>预览 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></span></button>
+    <button type="button" data-book="log4" data-length="39" aria-haspopup="dialog" aria-controls="reader"><span>4.0 及以前</span><span>预览 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"></path></svg></span></button>
+    <button type="button" data-book="log5" data-length="17" aria-haspopup="dialog" aria-controls="reader"><span>5.0</span><span>预览 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"></path></svg></span></button>
   </div>
 </section>
 <div class="plates">
@@ -213,11 +193,10 @@ mesh.boundingSphere=bounds.getBoundingSphere(new THREE.Sphere());</code></pre></
 <figure class="photo wide plate"><button type="button" class="zoom" aria-label="放大《顶飞交响曲》原排版第6页"><img src="assets/archive/board-33.webp" width="6736" height="2380" loading="lazy" decoding="async" alt=""></button></figure>
 </div>
 </article>
- <div class="wrap next"><a href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 全部作品</a><a href="undefined.html">Undefined <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+ <div class="wrap next"><a href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"></path></svg> 全部作品</a><a href="palace.html">永乐宫 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a></div>
 </main>
-<footer class="wrap"><a href="index.html">孙昱琦的作品集</a><nav aria-label="页脚导航"><a href="index.html">首页</a><a href="beat.html" aria-current="page">顶飞交响曲</a><a href="undefined.html">Undefined</a><a href="hongshan.html">红山文化</a><a href="palace.html">永乐宫</a></nav><a href="#top">回到顶部 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></footer>
-<dialog id="viewer" aria-label="图片与演示"><form method="dialog"><button class="magnify" type="button" aria-label="查看原始尺寸"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><button autofocus aria-label="关闭"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14m0-14L5 19"/></svg></button></form><div class="media"></div><p></p></dialog>
-
+<footer class="wrap"><a href="index.html">孙昱琦的作品集</a><nav aria-label="页脚导航"><a href="index.html">首页</a><a href="undefined.html">Undefined</a><a href="beat.html" aria-current="page">顶飞交响曲</a><a href="palace.html">永乐宫</a><a href="hongshan.html">红山文化</a></nav><a href="#top">回到顶部 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"></path></svg></a></footer>
+<dialog id="viewer" aria-label="图片与演示"><form method="dialog"><button class="magnify" type="button" aria-label="查看原始尺寸"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"></path></svg></button><button autofocus aria-label="关闭"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14m0-14L5 19"></path></svg></button></form><div class="media"></div><p></p></dialog>
 <dialog id="reader" aria-labelledby="book-name">
   <div class="paper-tools">
     <strong id="book-name"></strong>
