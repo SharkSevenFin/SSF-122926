@@ -10,6 +10,9 @@
   <link rel="icon" type="image/png" href="assets/fish.png">
   <link rel="stylesheet" href="assets/site.css">
   <script defer src="assets/site.js"></script>
+  <link rel="stylesheet" href="assets/archive/supplement.css">
+  <script defer src="assets/archive/story.js"></script>
+  <script defer src="assets/archive/reader.js"></script>
 </head>
 <body class="undefined">
 <a class="skip" href="#main">跳到正文</a>
@@ -22,10 +25,30 @@
 </header>
 <main id="main">
 <div class="wrap intro">
- <div><h1>Undefined</h1><div class="status">开发中</div></div>
- <p>《Undefined》是一款正在开发的 2.5D 单机叙事冒险游戏，以 AI 驱动的角色交互与环境解谜为核心。玩家与具备独立认知和记忆能力的同伴 Krow 协作，通过对话、线索交换和探索推进剧情。</p></div>
+ <div><h1>Undefined</h1><div class="status">开发中</div></div></div>
  <div class="wrap feature"><figure class="panorama"><div class="window"><div class="roll"><img src="assets/panorama.webp" width="6700" height="1264" alt="多场景实机拼图，林间石拱、集市、屋顶、夜景与室内。" fetchpriority="high"><div aria-hidden="true"><img src="assets/panorama.webp" width="6700" height="1264" alt="" fetchpriority="high"></div></div><button type="button" class="motion" aria-label="暂停画面滚动" data-label="画面滚动"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4 20 12 6 20Z"/></svg></button></div><figcaption>Godot 漫游实机画面</figcaption></figure></div>
- <nav aria-label="本页目录" class="tabs"><div><a href="#memory">角色记忆</a><a href="#tests">模型测试</a><a href="#lab">评测工具</a><a href="#assets">场景资产</a><a href="#roads">地形笔刷</a><a href="#ground">通行</a><a href="#shadow">网点阴影</a><a href="#light">钟厅光照</a></div></nav>
+ <div class="wrap story-start">
+  <div class="prologue">
+    <p>亲爱的玩家，请为你的搭档设定一套人格参数吧~<br>
+你可以决定TA的诚实，你可以决定TA的善良，你可以决定TA的一切性格参数。<br>
+当然啦~出于对游戏体验的考虑，我们允许你在与你的搭档相处的过程中逐渐修正这些参数。<br>
+你的搭档会记住你的选择，分析你的行为，尝试理解那些连你自己都无法解释的决定。<br>
+随着游戏的推进，你们之间的了解也会越来越深入。<br>
+……</p>
+    <p><strong>可是，什么叫「对方已完成对你的人格设定」？</strong></p>
+  </div>
+  <section class="story-chapter"><h2>游戏介绍</h2>
+<p>《Undefined》是一款正在开发中的 2.5D 单机叙事冒险游戏。玩家将和一位由大语言模型驱动的同伴 Krow 一起探索这个世界。两个人可以分头调查，也可以把各自发现的线索放在一起，想办法解开一个人解不开的谜题。</p>
+<p>在这个世界里，每年都会有一批优秀的孩子通过神选，前往王城，为自己的家乡争取至高无上的荣誉。按照惯例，通过神选的孩子需要从高台上跳下，由台下的民众共同接住，再由众人簇拥着参加游街和庆典。</p>
+<p>今年，唯一通过神选的孩子却遭到了所有人的拒绝。</p>
+<p>恍惚间，这个孩子看见一个模糊的身影张开双臂，似乎在朝自己喊着什么。</p>
+<p>“是神明大人吗？”<br>
+“众人辱骂着我，躲避着我......祂好温暖。”</p>
+<p>按照规矩，得不到民众的祝福，没能完成洗礼，就无法前往王城。可既然是神明亲自选中了自己，总该让祂给个说法吧。于是，这个孩子踏上了旅途。</p>
+  </section>
+  <section class="story-chapter premiere"><h2>宣传片</h2><figure class="film"><video controls playsinline preload="none" width="1920" height="1080" poster="assets/archive/krow.webp" src="assets/archive/krow.mp4" aria-label="《Undefined》宣传片"></video></figure></section>
+</div>
+<nav aria-label="本页目录" class="tabs"><div><a href="#memory">角色记忆</a><a href="#tests">模型测试</a><a href="#lab">评测工具</a><a href="#assets">场景资产</a><a href="#roads">地形笔刷</a><a href="#ground">通行</a><a href="#shadow">网点阴影</a><a href="#light">钟厅光照</a></div></nav>
  <article class="wrap"><section class="chapter" id="memory">
 <h2>角色认知与跨周目记忆机制</h2>
 
@@ -109,11 +132,13 @@ if receipt.get(&quot;source&quot;) != &quot;model&quot;:
 <h2>桂仪高台与古桂遗迹｜场景资产迭代</h2>
 
 <p>桂仪高台是游戏序章神庆仪式发生的主要场景，也是玩家实际攀登的空间。建模阶段优先确定高台的整体结构与通行路径，并在细化浮雕、镶嵌和风化痕迹的过程中，兼顾场景表现与路径辨识度。</p>
+<figure class="photo wide plate"><button type="button" class="zoom" aria-label="放大桂仪高台结构设计"><img src="assets/archive/tower.webp" width="6736" height="2380" loading="lazy" decoding="async" alt=""></button></figure>
 <div class="group tower"><figure class="photo "><button type="button" class="zoom" aria-label="放大图片，白模确定塔身和外挑踏步。"><img src="assets/tower.webp" width="983" height="1440" alt="白模确定塔身和外挑踏步。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><figcaption>白模确定塔身和外挑踏步。</figcaption></figure><figure class="photo "><button type="button" class="zoom" aria-label="放大图片，塔身加入花瓣浮雕。"><img src="assets/relief.webp" width="982" height="1440" alt="塔身加入花瓣浮雕。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><figcaption>塔身加入花瓣浮雕。</figcaption></figure><figure class="photo "><button type="button" class="zoom" aria-label="放大图片，增加金属镶嵌与苔痕。"><img src="assets/grove.webp" width="982" height="1440" alt="增加金属镶嵌与苔痕。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><figcaption>增加金属镶嵌与苔痕。</figcaption></figure></div>
 <div class="group "><figure class="photo "><button type="button" class="zoom" aria-label="放大图片，塔底台阶与收边。"><img src="assets/steps.webp" width="1500" height="1170" alt="塔底台阶与收边。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><figcaption>塔底台阶与收边。</figcaption></figure><figure class="photo "><button type="button" class="zoom" aria-label="放大图片，塔冠花瓣与中心平台。"><img src="assets/crown.webp" width="1500" height="1222" alt="塔冠花瓣与中心平台。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><figcaption>塔冠花瓣与中心平台。</figcaption></figure><figure class="photo "><button type="button" class="zoom" aria-label="放大图片，中心构件的金属与石材分区。"><img src="assets/core.webp" width="1500" height="1094" alt="中心构件的金属与石材分区。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><figcaption>中心构件的金属与石材分区。</figcaption></figure></div>
 <h3>场景白盒与资产验证</h3>
 <p>桂仪高台的白盒用来检查角色站位与台阶宽度。古桂遗迹先给碑廊两侧留出绕行空间，再在实际镜头下对照植被和石碑的遮挡，检查道路入口与转角能否辨认。</p>
 <div class="group whitebox"><figure class="photo "><button type="button" class="zoom" aria-label="放大图片，桂仪高台，v0.1 白盒。"><img src="assets/platform.webp" width="1280" height="720" alt="桂仪高台，v0.1 白盒。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><figcaption>桂仪高台，v0.1 白盒。</figcaption></figure><figure class="photo "><button type="button" class="zoom" aria-label="放大图片，古桂双面碑廊，v0.1 白盒。"><img src="assets/pillar.webp" width="1280" height="720" alt="古桂双面碑廊，v0.1 白盒。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><figcaption>古桂双面碑廊，v0.1 白盒。</figcaption></figure><figure class="photo "><button type="button" class="zoom" aria-label="放大图片，同一处碑廊，v0.2 材质与植被。"><img src="assets/stone.webp" width="1280" height="720" alt="同一处碑廊，v0.2 材质与植被。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><figcaption>同一处碑廊，v0.2 材质与植被。</figcaption></figure></div>
+<figure class="photo wide plate"><button type="button" class="zoom" aria-label="放大古桂遗迹场景设计"><img src="assets/archive/grove.webp" width="1482" height="450" loading="lazy" decoding="async" alt=""></button></figure>
 <h3>场景氛围与光照预览</h3>
 <p>在 Blender 中调整樱花树与环形石构的相对位置，用树冠下的阴影衬出石拱轮廓。精细资产的比例、碰撞和材质开销还需要在游戏中验证。</p>
 <figure class="photo wide"><button type="button" class="zoom" aria-label="放大图片，古桂遗迹，Blender 布光、材质与构图实验。"><img src="assets/canopy.webp" width="2000" height="800" alt="古桂遗迹，Blender 布光、材质与构图实验。" loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><figcaption>古桂遗迹，Blender 布光、材质与构图实验。</figcaption></figure>
@@ -169,9 +194,32 @@ float loss = relic ? seam * fracture : 0.0;
 float aa = 1.0 - smoothstep(0.008,0.025,length(fwidth(uv)));
 float grit = smoothstep(0.37,0.65,dust);
 rock *= 1.0 + grain * aa * (grit-0.53)*1.12;</code></pre></details>
-</section></article>
+</section>
+<section class="chapter documents">
+  <h2>项目文档</h2>
+  <div class="shelf">
+    <button type="button" data-book="gdd" data-length="12" aria-haspopup="dialog" aria-controls="reader"><span>游戏设计文档</span><span>预览 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></span></button>
+    <button type="button" data-book="story" data-length="10" aria-haspopup="dialog" aria-controls="reader"><span>人设及分镜</span><span>预览 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></span></button>
+  </div>
+  <figure class="photo wide plate"><button type="button" class="zoom" aria-label="放大古桂遗迹樱花树"><img src="assets/archive/cherry.webp" width="2500" height="1000" loading="lazy" decoding="async" alt=""></button></figure>
+</section>
+</article>
  <div class="wrap next"><a href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 全部作品</a><a href="hongshan.html">红山文化 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
 </main>
 <footer class="wrap"><a href="index.html">孙昱琦的作品集</a><nav aria-label="页脚导航"><a href="index.html">首页</a><a href="beat.html">顶飞交响曲</a><a href="undefined.html" aria-current="page">Undefined</a><a href="hongshan.html">红山文化</a><a href="palace.html">永乐宫</a></nav><a href="#top">回到顶部 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></footer>
 <dialog id="viewer" aria-label="图片与演示"><form method="dialog"><button class="magnify" type="button" aria-label="查看原始尺寸"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><button autofocus aria-label="关闭"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14m0-14L5 19"/></svg></button></form><div class="media"></div><p></p></dialog>
+
+<dialog id="reader" aria-labelledby="book-name">
+  <div class="paper-tools">
+    <strong id="book-name"></strong>
+    <div class="turns">
+      <button type="button" data-prev aria-label="上一页">‹</button>
+      <select aria-label="选择页码或章节"></select>
+      <button type="button" data-next aria-label="下一页">›</button>
+    </div>
+    <button type="button" data-scale aria-pressed="false">放大</button>
+    <button type="button" data-close autofocus aria-label="关闭预览">×</button>
+  </div>
+  <div class="paper" tabindex="0" role="region" aria-label="文档内容"></div>
+</dialog>
 </body></html>

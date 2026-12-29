@@ -10,6 +10,8 @@
   <link rel="icon" type="image/png" href="assets/fish.png">
   <link rel="stylesheet" href="assets/site.css">
   <script defer src="assets/site.js"></script>
+  <link rel="stylesheet" href="assets/archive/supplement.css">
+  <script defer src="assets/archive/reader.js"></script>
 </head>
 <body class="beat">
 <a class="skip" href="#main">跳到正文</a>
@@ -191,9 +193,42 @@ mesh.boundingSphere=bounds.getBoundingSphere(new THREE.Sphere());</code></pre></
 <section class="chapter" id="workflow">
 <h2>AI 协作与可复用生产流程</h2>
 <p>《顶飞交响曲》在迭代过程中使用 Claude、Cursor 与 ChatGPT 等工具和不同模型协作，将游戏需求、资产规格、谱面格式、功能实现和验收结果逐步整合为可复用的 Beat_skill。该技能覆盖音画与技术管线、版本管理和测试流程，可用于后续章节及其他节奏游戏的制作。</p><ol class="pipeline"><li>需求与资产约束</li><li>音频及谱面制作</li><li>动态反馈</li><li>实机整合</li><li>性能与发版验收</li><li>经验沉淀</li></ol><details><summary>Beat_skill · 音画与技术管线节选<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><p>为每首曲子登记原始音频、授权状态、BPM/变化段、第一有效拍、音频裁切/偏移、时长、节拍结构和版本哈希。自动节拍分析只提供候选；对前中后段和切分/停顿逐段试听，记录人工校准依据。</p><p>测试边界：判定窗口两侧、重击/轻击区分、长按开始/维持/结束、多点与重复按键、pointercancel、失焦、暂停/恢复、音频解码失败、延迟突变。录屏观感与自动断言互补；只有自动 Perfect 不能证明手感。</p><p class="note">摘自 references/craft.md 的「音频、谱面、判定」。</p></details>
-</section></article>
+</section>
+<section class="chapter premiere"><h2>宣传片</h2><figure class="film"><video controls playsinline preload="none" width="1920" height="1080" poster="assets/archive/smash.webp" src="assets/archive/smash.mp4" aria-label="《顶飞交响曲》宣传片"></video></figure></section>
+<section class="chapter documents">
+  <h2>项目文档</h2>
+  <div class="shelf">
+    <button type="button" data-book="design" data-length="16" aria-haspopup="dialog" aria-controls="reader"><span>游戏设计</span><span>预览 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></span></button>
+    <button type="button" data-book="review" data-length="9" aria-haspopup="dialog" aria-controls="reader"><span>从 1.0 到 5.2 的迭代复盘</span><span>预览 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></span></button>
+    <h3>详细迭代日志</h3>
+    <button type="button" data-book="log4" data-length="39" aria-haspopup="dialog" aria-controls="reader"><span>4.0 及以前</span><span>预览 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></span></button>
+    <button type="button" data-book="log5" data-length="17" aria-haspopup="dialog" aria-controls="reader"><span>5.0</span><span>预览 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></span></button>
+  </div>
+</section>
+<div class="plates">
+<figure class="photo wide plate"><button type="button" class="zoom" aria-label="放大《顶飞交响曲》原排版第2页"><img src="assets/archive/board-29.webp" width="6736" height="2380" loading="lazy" decoding="async" alt=""></button></figure>
+<figure class="photo wide plate"><button type="button" class="zoom" aria-label="放大《顶飞交响曲》原排版第3页"><img src="assets/archive/board-30.webp" width="6736" height="2380" loading="lazy" decoding="async" alt=""></button></figure>
+<figure class="photo wide plate"><button type="button" class="zoom" aria-label="放大《顶飞交响曲》原排版第4页"><img src="assets/archive/board-31.webp" width="6736" height="2380" loading="lazy" decoding="async" alt=""></button></figure>
+<figure class="photo wide plate"><button type="button" class="zoom" aria-label="放大《顶飞交响曲》原排版第5页"><img src="assets/archive/board-32.webp" width="6736" height="2380" loading="lazy" decoding="async" alt=""></button></figure>
+<figure class="photo wide plate"><button type="button" class="zoom" aria-label="放大《顶飞交响曲》原排版第6页"><img src="assets/archive/board-33.webp" width="6736" height="2380" loading="lazy" decoding="async" alt=""></button></figure>
+</div>
+</article>
  <div class="wrap next"><a href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 全部作品</a><a href="undefined.html">Undefined <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
 </main>
 <footer class="wrap"><a href="index.html">孙昱琦的作品集</a><nav aria-label="页脚导航"><a href="index.html">首页</a><a href="beat.html" aria-current="page">顶飞交响曲</a><a href="undefined.html">Undefined</a><a href="hongshan.html">红山文化</a><a href="palace.html">永乐宫</a></nav><a href="#top">回到顶部 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></footer>
 <dialog id="viewer" aria-label="图片与演示"><form method="dialog"><button class="magnify" type="button" aria-label="查看原始尺寸"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 0 0 6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg></button><button autofocus aria-label="关闭"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14m0-14L5 19"/></svg></button></form><div class="media"></div><p></p></dialog>
+
+<dialog id="reader" aria-labelledby="book-name">
+  <div class="paper-tools">
+    <strong id="book-name"></strong>
+    <div class="turns">
+      <button type="button" data-prev aria-label="上一页">‹</button>
+      <select aria-label="选择页码或章节"></select>
+      <button type="button" data-next aria-label="下一页">›</button>
+    </div>
+    <button type="button" data-scale aria-pressed="false">放大</button>
+    <button type="button" data-close autofocus aria-label="关闭预览">×</button>
+  </div>
+  <div class="paper" tabindex="0" role="region" aria-label="文档内容"></div>
+</dialog>
 </body></html>
